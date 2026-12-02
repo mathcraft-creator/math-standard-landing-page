@@ -67,6 +67,17 @@ p { margin: 0; }
 .bar .call:first-of-type { margin-left: auto; }
 .call.kakao { background: #fee500; color: #191600; }
 .call { display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; border-radius: 12px; background: var(--navy); color: #fff; font-weight: 800; font-size: 15px; white-space: nowrap; }
+.class-login { display: flex; gap: 6px; }
+.class-login .login { display: inline-flex; align-items: center; justify-content: center; min-height: 42px; padding: 8px 12px; border-radius: 12px; border: 1.5px solid var(--navy); background: #fff; color: var(--navy); font-weight: 800; font-size: 14px; white-space: nowrap; transition: background .2s, color .2s; }
+.class-login .login:hover { background: var(--navy); color: #fff; }
+.class-login .login:focus-visible { outline: 3px solid #806019; outline-offset: 3px; }
+/* 로그인 버튼이 들어가면 넓은 화면에서도 한 줄에 다 들어가지 않아, 메뉴를 항상 둘째 줄로 내립니다. */
+.bar .in { gap: 8px 12px; }
+.bar .in nav.explorer-nav { order: 3; width: 100%; margin: 0; }
+@media (max-width: 860px) {
+  .bar .class-login { order: 2; width: 100%; }
+  .bar .class-login .login { flex: 1; min-height: 44px; }
+}
 
 .front { position: relative; overflow: hidden; padding: 64px 0 72px; min-height: calc(100vh - 64px); display: flex; align-items: center; }
 #bg { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
@@ -203,6 +214,7 @@ footer { padding: 26px 0; border-top: 1px solid var(--line); color: var(--muted)
 <link rel="stylesheet" href="./assets/news-strip.css">
 <script src="./assets/news.js" defer></script>
 <script src="./assets/curriculum-entry.js" defer></script>
+<script src="./assets/classroom-links.js" defer></script>
 <meta name="google-site-verification" content="kOh3E6iK8WQMUQ5fE2Juvy70fPgKOLBMeWbJW6b2Bq0" />
 <meta name="naver-site-verification" content="d85986a5ab31b9a8af31e3debd7705ce85d8328c" />
 </head>
@@ -219,6 +231,7 @@ footer { padding: 26px 0; border-top: 1px solid var(--line); color: var(--muted)
   <div class="in">
     <span class="brand">진접 수학 · 화성프라자 5층</span>
     <nav class="explorer-nav" aria-label="주 메뉴"><a href="./news/">학원 소식</a><a href="./blog/">블로그</a><a href="./curriculum">고교학점제·진로 탐색</a><a href="./rural/">농어촌 전형</a><a href="./jungsi/">2027 정시</a></nav>
+    <div class="class-login" role="group" aria-label="온라인 강의실 로그인"><a class="login" data-classroom-role="student">학생 로그인</a><a class="login" data-classroom-role="teacher">선생님 로그인</a></div>
     <a class="call" href="tel:0315225431"><svg class="ico"><use href="#i-phone"/></svg>상담 전화하기</a><a class="call kakao" href="http://pf.kakao.com/_yWFTn/chat" target="_blank" rel="noopener"><svg class="ico"><use href="#i-chat"/></svg>카톡 상담</a>
   </div>
 </header>
