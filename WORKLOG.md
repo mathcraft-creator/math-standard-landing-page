@@ -1,5 +1,23 @@
 # 작업 기록 및 인계
 
+## 2026-12-02 메인 상단 바 "진접 수학 · 화성프라자 5층" 문구 삭제
+
+- 변경 파일: `index.html`(상단 바 `.brand` 문구와 메인 전용 `.brand` 스타일 2곳 삭제). 공용 `assets/curriculum-entry.css`의 `.bar .brand` 규칙은 다른 페이지용이라 유지했습니다.
+- 검증: Edge 360~1440px 8가지 폭 가로 넘침 없음, 로그인 버튼 이동 정상. 360px에서 카톡 상담 버튼이 둘째 줄로 내려가던 기존 문제도 함께 해소. Node 65/65 PASS.
+- 커밋·푸시·배포는 하지 않았습니다(사용자 확인 대기).
+- 후속 요청: 커밋(`f99c757`)을 `feat/academy-news`에 push(PR #3에 포함)한 뒤 `npx --yes vercel@59.11.7 deploy --prod --yes`로 Production 배포(dpl_5T7zKyMGemkKJcAMMxwuwkDfwADh, READY, math-standard.co.kr alias). 운영 메인에 문구 없음, Edge 390·1440px 로그인 버튼 같은 탭 이동·뒤로가기·가로 넘침 없음·스크립트 오류 0 확인.
+
+## 2026-12-02 메인 상단 바에 온라인 강의실 학생/선생님 로그인 버튼
+
+- 변경 파일: `index.html`(상단 바 버튼·스타일·스크립트 1줄), `assets/classroom-links.js`(신규, 강의실 GAS 웹앱 주소 상수 한 곳), `tests/classroom-login.test.cjs`(신규).
+- 사용자 결정: 같은 탭으로 이동, 메인 페이지만 적용. iframe·아이디/비밀번호 입력란·인증 처리 없음. role 파라미터는 강의실 로그인 화면 문구용이며 실제 역할은 강의실 서버가 계정으로 판정합니다.
+- 주소 변경 시 `assets/classroom-links.js`의 `CLASSROOM_URL` 한 줄만 고칩니다. 테스트용 데모 주소(`AKfycbzco2…/exec`)는 운영 코드에 넣지 않았습니다.
+- 레이아웃: 로그인 버튼이 들어가면 1120px 초과 화면에서 한 줄에 다 들어가지 않아 카톡 버튼이 홀로 줄바꿈되었으므로, 메인 상단 바의 메뉴를 모든 너비에서 둘째 줄로 내렸습니다(기존 1120px 이하 배치와 동일). 860px 이하에서는 로그인 버튼 두 개가 한 줄을 반씩 차지합니다.
+- 검증: Playwright(Edge) 360·390·600·768·861·1024·1160·1440px 가로 넘침 없음, 두 버튼 href가 운영 주소 `?role=student`/`?role=teacher`, target 없음, 1440·390px에서 클릭 시 같은 탭으로 해당 주소 이동 후 뒤로가기로 메인 복귀(외부 요청은 스텁 처리). Node 테스트 65/65 PASS.
+- 기존 문제(이번 변경과 무관): 360px에서 브랜드+상담 버튼 2개 폭(355px)이 콘텐츠 폭(328px)을 넘어 카톡 상담 버튼이 둘째 줄로 내려갑니다.
+- 커밋·푸시·배포는 하지 않았습니다(사용자 확인 대기).
+- 후속 요청: 커밋(`c4756a4`)을 `feat/academy-news`에 push한 뒤 `npx --yes vercel@59.11.7 deploy --prod --yes`로 Production 배포(dpl_2kV8tCkfJeyk37z2WrhpMi3JdJV7, READY, math-standard.co.kr alias). 첫 시도는 배포 생성 없이 실패했고 재시도에서 성공했습니다. 운영 메인·중고등·초등·`assets/classroom-links.js` 200, 운영 페이지에서 Edge 390·1440px 두 버튼 클릭 시 같은 탭으로 운영 강의실 주소 이동·뒤로가기 복귀·가로 넘침 없음·스크립트 오류 0 확인(강의실 요청은 스텁 처리).
+
 ## 2026-09-21 SEO/GEO 커밋·푸시·Production 검증
 
 - 사이트 변경 커밋: `4e1b29542b485cbb1a5afbf7abb91f24886a3a1a` (`feat: add structured SEO and AI discovery metadata`). 요청된 7개 파일, 455 insertions를 포함했습니다.
