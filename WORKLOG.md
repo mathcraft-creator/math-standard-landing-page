@@ -5,6 +5,7 @@
 - 변경 파일: `index.html`(상단 바 `.brand` 문구와 메인 전용 `.brand` 스타일 2곳 삭제). 공용 `assets/curriculum-entry.css`의 `.bar .brand` 규칙은 다른 페이지용이라 유지했습니다.
 - 검증: Edge 360~1440px 8가지 폭 가로 넘침 없음, 로그인 버튼 이동 정상. 360px에서 카톡 상담 버튼이 둘째 줄로 내려가던 기존 문제도 함께 해소. Node 65/65 PASS.
 - 커밋·푸시·배포는 하지 않았습니다(사용자 확인 대기).
+- 후속 요청: 커밋(`f99c757`)을 `feat/academy-news`에 push(PR #3에 포함)한 뒤 `npx --yes vercel@59.11.7 deploy --prod --yes`로 Production 배포(dpl_5T7zKyMGemkKJcAMMxwuwkDfwADh, READY, math-standard.co.kr alias). 운영 메인에 문구 없음, Edge 390·1440px 로그인 버튼 같은 탭 이동·뒤로가기·가로 넘침 없음·스크립트 오류 0 확인.
 
 ## 2026-12-02 메인 상단 바에 온라인 강의실 학생/선생님 로그인 버튼
 
