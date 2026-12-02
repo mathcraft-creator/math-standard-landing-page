@@ -63,7 +63,6 @@ p { margin: 0; }
 
 .bar { border-bottom: 1px solid var(--line); background: rgba(255,255,255,.9); backdrop-filter: blur(8px); position: sticky; top: 0; z-index: 10; }
 .bar .in { display: flex; align-items: center; height: 64px; gap: 16px; }
-.brand { font-weight: 800; font-size: 18px; letter-spacing: -0.03em; }
 .bar .call:first-of-type { margin-left: auto; }
 .call.kakao { background: #fee500; color: #191600; }
 .call { display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; border-radius: 12px; background: var(--navy); color: #fff; font-weight: 800; font-size: 15px; white-space: nowrap; }
@@ -119,7 +118,7 @@ footer { padding: 26px 0; border-top: 1px solid var(--line); color: var(--muted)
   .pick { grid-template-columns: 1fr; gap: 16px; }
   .door { padding: 24px 22px 22px; }
   .logo { height: 52px; }
-  .brand { font-size: 14px; } .call { padding: 9px 11px; font-size: 14px; } .call .ico { display: none; }
+  .call { padding: 9px 11px; font-size: 14px; } .call .ico { display: none; }
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; } }
 
@@ -229,7 +228,6 @@ footer { padding: 26px 0; border-top: 1px solid var(--line); color: var(--muted)
 
 <header class="bar">
   <div class="in">
-    <span class="brand">진접 수학 · 화성프라자 5층</span>
     <nav class="explorer-nav" aria-label="주 메뉴"><a href="./news/">학원 소식</a><a href="./blog/">블로그</a><a href="./curriculum">고교학점제·진로 탐색</a><a href="./rural/">농어촌 전형</a><a href="./jungsi/">2027 정시</a></nav>
     <div class="class-login" role="group" aria-label="온라인 강의실 로그인"><a class="login" data-classroom-role="student">학생 로그인</a><a class="login" data-classroom-role="teacher">선생님 로그인</a></div>
     <a class="call" href="tel:0315225431"><svg class="ico"><use href="#i-phone"/></svg>상담 전화하기</a><a class="call kakao" href="http://pf.kakao.com/_yWFTn/chat" target="_blank" rel="noopener"><svg class="ico"><use href="#i-chat"/></svg>카톡 상담</a>
