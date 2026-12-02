@@ -9,6 +9,7 @@
 - 검증: Playwright(Edge) 360·390·600·768·861·1024·1160·1440px 가로 넘침 없음, 두 버튼 href가 운영 주소 `?role=student`/`?role=teacher`, target 없음, 1440·390px에서 클릭 시 같은 탭으로 해당 주소 이동 후 뒤로가기로 메인 복귀(외부 요청은 스텁 처리). Node 테스트 65/65 PASS.
 - 기존 문제(이번 변경과 무관): 360px에서 브랜드+상담 버튼 2개 폭(355px)이 콘텐츠 폭(328px)을 넘어 카톡 상담 버튼이 둘째 줄로 내려갑니다.
 - 커밋·푸시·배포는 하지 않았습니다(사용자 확인 대기).
+- 후속 요청: 커밋(`c4756a4`)을 `feat/academy-news`에 push한 뒤 `npx --yes vercel@59.11.7 deploy --prod --yes`로 Production 배포(dpl_2kV8tCkfJeyk37z2WrhpMi3JdJV7, READY, math-standard.co.kr alias). 첫 시도는 배포 생성 없이 실패했고 재시도에서 성공했습니다. 운영 메인·중고등·초등·`assets/classroom-links.js` 200, 운영 페이지에서 Edge 390·1440px 두 버튼 클릭 시 같은 탭으로 운영 강의실 주소 이동·뒤로가기 복귀·가로 넘침 없음·스크립트 오류 0 확인(강의실 요청은 스텁 처리).
 
 ## 2026-09-21 SEO/GEO 커밋·푸시·Production 검증
 
