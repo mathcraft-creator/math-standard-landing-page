@@ -3,7 +3,8 @@
 ## 2026-12-08 온라인 강의실 로그인 주소 변경
 
 - 사용자 요청으로 학생/선생님 로그인 버튼이 가리키는 강의실 Apps Script 웹앱 주소를 `.../AKfycbzco2aJ79pf9fm6kMi-em7AL2zSoCvFIWa-gf9s_MiDcg07G455lFEOMl_hEgRD9rs/exec`로 교체했습니다(`?role=student|teacher` 유지).
-- 변경 파일: `assets/classroom-links.js`(CLASSROOM_URL 한 줄), `WORKLOG.md`. `tests/classroom-login.test.cjs` 2/2 PASS. 커밋·push·배포는 하지 않았습니다.
+- 변경 파일: `assets/classroom-links.js`(CLASSROOM_URL 한 줄), `WORKLOG.md`. `tests/classroom-login.test.cjs` 2/2 PASS.
+- 2026-12-09 후속 요청: 커밋(`19cc7c1`)을 main에 push하고 `npx --yes vercel@59.11.7 deploy --prod --yes`로 Production 배포(math-standard-landing-page-7aj0ii758, READY, math-standard.co.kr·www alias). 첫 시도는 배포가 만들어지지 않아 재시도했습니다. 운영 `assets/classroom-links.js`에 새 주소 반영 확인.
 
 ## 2026-12-03 설명회 블로그 날짜 표기 확인
 
