@@ -1,5 +1,10 @@
 # 작업 기록 및 인계
 
+## 2026-12-08 온라인 강의실 로그인 주소 변경
+
+- 사용자 요청으로 학생/선생님 로그인 버튼이 가리키는 강의실 Apps Script 웹앱 주소를 `.../AKfycbzco2aJ79pf9fm6kMi-em7AL2zSoCvFIWa-gf9s_MiDcg07G455lFEOMl_hEgRD9rs/exec`로 교체했습니다(`?role=student|teacher` 유지).
+- 변경 파일: `assets/classroom-links.js`(CLASSROOM_URL 한 줄), `WORKLOG.md`. `tests/classroom-login.test.cjs` 2/2 PASS. 커밋·push·배포는 하지 않았습니다.
+
 ## 2026-12-03 설명회 블로그 날짜 표기 확인
 
 - 사용자가 제공한 블로그 글(https://blog.naver.com/standrad-of-math/224484824618) 전체 화면 캡처를 확인했습니다. 상단 포스터, 본문 소개, 안내 소제목, 신청 안내 포스터와 목록 모두 "12월 16일(수) 오전 11시"로 표기되어 있고 "12월 1일" 표기는 없습니다. 캡처 일부(중간 몇 구간과 하단 댓글 영역)는 자세히 확대하지 않았습니다.

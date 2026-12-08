@@ -3,7 +3,7 @@
 // role 값은 로그인 화면의 안내 문구만 바꿉니다. 실제 역할은 강의실 서버가 계정으로 정합니다.
 // 랜딩페이지는 링크만 걸고 인증을 처리하지 않습니다. 같은 탭으로 이동합니다(iframe 사용 안 함).
 (function () {
-  var CLASSROOM_URL = 'https://script.google.com/macros/s/AKfycbzGKyirh6NVqATE4PeqzXyEbszB8z0W9EWheloFB1M13QVfWmj8aRnv_RJ0PIbyGNh5/exec';
+  var CLASSROOM_URL = 'https://script.google.com/macros/s/AKfycbzco2aJ79pf9fm6kMi-em7AL2zSoCvFIWa-gf9s_MiDcg07G455lFEOMl_hEgRD9rs/exec';
   var ROLES = { student: 1, teacher: 1 };
   var links = document.querySelectorAll('[data-classroom-role]');
   for (var i = 0; i < links.length; i++) {
