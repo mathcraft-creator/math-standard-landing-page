@@ -581,3 +581,10 @@
 - 사용자 요청: 루트의 썸네일 원본 `듀얼 수학 학원 브랜드 배너.png`를 work 폴더로 옮겨 커밋.
 - 변경 파일: `work/og/듀얼 수학 학원 브랜드 배너.png`(assets/og-image-v2.png와 바이트 단위 동일). work/는 .vercelignore 허용 목록에 없어 배포되지 않습니다.
 - 후속: 사용하지 않는 이전 썸네일 생성용 `work/og/og-image.html`을 사용자 요청으로 삭제했습니다.
+
+## 2026-12-09 초등·중고등 페이지별 공유 썸네일
+
+- 사용자 요청: /elementary/는 딱풀리는수학, /middle/은 수학의 기준 썸네일이 보이도록 분리. 사용자가 제공한 페이지별 이미지(각 1672×941)를 적용했습니다.
+- 변경 파일: assets/og-elementary.png, assets/og-middle.png 추가, elementary/index.html·middle/index.html의 og:image 경로와 alt 수정. 메인 index.html은 공용 og-image-v2.png를 유지합니다. 원본 `딱풀리는 수학 진접점 배너-2.png`, `수학의 기준 진접본원 링크 배너-1.png`는 루트에서 work/og/로 옮겼습니다(배포 제외).
+- 확인: node --test tests/*.test.cjs 63/65 PASS(기존 실패 2건 동일).
+- 남은 작업: 커밋·푸시·Production 배포, 카카오 공유 디버거에서 /middle/·/elementary/ 캐시 초기화.
