@@ -580,3 +580,4 @@
 
 - 사용자 요청: 루트의 썸네일 원본 `듀얼 수학 학원 브랜드 배너.png`를 work 폴더로 옮겨 커밋.
 - 변경 파일: `work/og/듀얼 수학 학원 브랜드 배너.png`(assets/og-image-v2.png와 바이트 단위 동일). work/는 .vercelignore 허용 목록에 없어 배포되지 않습니다.
+- 후속: 사용하지 않는 이전 썸네일 생성용 `work/og/og-image.html`을 사용자 요청으로 삭제했습니다.
