@@ -575,3 +575,8 @@
 - 확인: node --test tests/*.test.cjs 63/65 PASS(기존 실패 2건 동일).
 - 남은 작업: 커밋·푸시·Production 배포, 카카오 공유 디버거 캐시 초기화.
 - 배포: 커밋 370e3cf 푸시 후 Production 배포(dpl_V5f48vizqUSrGXKzsRFntQpDu3he). 첫 시도는 "Not authorized"로 실패, `--scope standard-of-math-s-projects`를 붙여 재시도해 성공했습니다. 운영 `/`, `/middle/`, `/elementary/`의 og:image가 og-image-v2.png를 가리키고 이미지 200(image/png), 이전 og-image.png는 404. 카카오 캐시 초기화는 미수행.
+
+## 2026-12-09 썸네일 원본 보관
+
+- 사용자 요청: 루트의 썸네일 원본 `듀얼 수학 학원 브랜드 배너.png`를 work 폴더로 옮겨 커밋.
+- 변경 파일: `work/og/듀얼 수학 학원 브랜드 배너.png`(assets/og-image-v2.png와 바이트 단위 동일). work/는 .vercelignore 허용 목록에 없어 배포되지 않습니다.
