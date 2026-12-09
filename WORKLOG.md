@@ -559,3 +559,10 @@
 - 검증: 신규 `tests/jungsi.test.cjs` 포함 Node 63/63 PASS. 신규 `tests/browser-jungsi-check.cjs`(Edge 390/1280px) 26/26 PASS: 렌더링, 탭 전환, 검색, 가로 넘침 0, 바로가기 후 경로 유지, 홈·메인·중고등 링크 이동, 스크립트 오류 0. 화면: `output/playwright/jungsi/`.
 - 참고: 탐색기의 Excel·PDF 저장은 원본대로 cdnjs의 xlsx·html2canvas·jspdf를 불러옵니다.
 - 후속 요청: 커밋(`d58850e`) 후 `npx --yes vercel@59.11.7 deploy --prod --yes`로 Production 배포(dpl_FYkG2CLT1WkE17wKB7oRZBk6aM5Q). 첫 시도는 "Not authorized"로 실패했고, 로그인 토큰이 갱신된 뒤 재시도해 성공했습니다. 운영 `/jungsi/`·메인·중고등·sitemap·llms 200, 원본 HTML·매뉴얼 PDF 404, 운영 대상 `tests/browser-jungsi-check.cjs` 26/26 PASS. 브랜치 push는 하지 않았습니다.
+
+## 2026-12-09 공유 썸네일(og:image) 추가
+
+- 사용자 요청: 링크 미리보기 썸네일에 딱풀리는수학만 보이는 문제 수정. 원인은 og:image 미지정으로 공유 서비스가 페이지 안의 첫 이미지를 고르던 것입니다.
+- 변경 파일: assets/og-image.png(1200×630, 상단 수학의 기준·중·고등 진접본원 / 하단 딱풀리는수학 진접점·초등), work/og/og-image.html(썸네일 원본, 배포 제외), index.html·middle/index.html·elementary/index.html에 og:image·크기·alt 메타 추가. twitter:card는 기존 테스트 기준에 맞춰 summary를 유지했습니다.
+- 확인: node --test tests/*.test.cjs 63/65 PASS. 실패 2건(planner 원본 xlsx 부재, rural 스크립트 파싱)은 변경 전 main에서도 동일하게 실패하는 기존 문제입니다. 헤드리스 Chrome 렌더 결과를 눈으로 확인했습니다.
+- 남은 작업: 카카오톡은 이전 미리보기를 캐시하므로 카카오 공유 디버거에서 URL별 캐시 초기화가 필요합니다.
