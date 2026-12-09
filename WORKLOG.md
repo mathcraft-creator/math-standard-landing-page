@@ -587,4 +587,5 @@
 - 사용자 요청: /elementary/는 딱풀리는수학, /middle/은 수학의 기준 썸네일이 보이도록 분리. 사용자가 제공한 페이지별 이미지(각 1672×941)를 적용했습니다.
 - 변경 파일: assets/og-elementary.png, assets/og-middle.png 추가, elementary/index.html·middle/index.html의 og:image 경로와 alt 수정. 메인 index.html은 공용 og-image-v2.png를 유지합니다. 원본 `딱풀리는 수학 진접점 배너-2.png`, `수학의 기준 진접본원 링크 배너-1.png`는 루트에서 work/og/로 옮겼습니다(배포 제외).
 - 확인: node --test tests/*.test.cjs 63/65 PASS(기존 실패 2건 동일).
-- 남은 작업: 커밋·푸시·Production 배포, 카카오 공유 디버거에서 /middle/·/elementary/ 캐시 초기화.
+- 배포: 커밋 60bc063 푸시 후 Production 배포(dpl_DhNdfK33FagnRbXGeRv6yucCH198). 운영 /는 og-image-v2.png, /middle/은 og-middle.png, /elementary/는 og-elementary.png를 가리키고, 세 이미지 모두 200(image/png)이며 운영 파일이 로컬과 동일함을 확인했습니다.
+- 남은 작업: 카카오 공유 디버거에서 /middle/·/elementary/ 캐시 초기화(사용자 수행).
