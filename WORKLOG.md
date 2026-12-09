@@ -566,3 +566,4 @@
 - 변경 파일: assets/og-image.png(1200×630, 상단 수학의 기준·중·고등 진접본원 / 하단 딱풀리는수학 진접점·초등), work/og/og-image.html(썸네일 원본, 배포 제외), index.html·middle/index.html·elementary/index.html에 og:image·크기·alt 메타 추가. twitter:card는 기존 테스트 기준에 맞춰 summary를 유지했습니다.
 - 확인: node --test tests/*.test.cjs 63/65 PASS. 실패 2건(planner 원본 xlsx 부재, rural 스크립트 파싱)은 변경 전 main에서도 동일하게 실패하는 기존 문제입니다. 헤드리스 Chrome 렌더 결과를 눈으로 확인했습니다.
 - 남은 작업: 카카오톡은 이전 미리보기를 캐시하므로 카카오 공유 디버거에서 URL별 캐시 초기화가 필요합니다.
+- 배포: Vercel CLI 로그인이 만료되어 재로그인 후 `npx --yes vercel@59.11.7 deploy --prod --yes`로 Production 배포(dpl_4StnpZPgBnZQDPjVZ5GihtvHsYkb). 운영 `/`, `/middle/`, `/elementary/`에서 og:image 확인, `/assets/og-image.png` 200(image/png). 카카오 캐시 초기화는 미수행.
