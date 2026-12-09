@@ -574,3 +574,4 @@
 - 변경 파일: assets/og-image-v2.png 추가(1672×941, 상단 네이비 수학의 기준·중·고등 진접본원 / 하단 하늘색 딱풀리는수학·초3~초6 진접점), assets/og-image.png 삭제, index.html·middle/index.html·elementary/index.html의 og:image 경로와 크기 메타 수정. 캐시 회피를 위해 파일 이름을 바꿨습니다. work/og/og-image.html은 이전 이미지의 생성 원본으로 남겨 두었습니다.
 - 확인: node --test tests/*.test.cjs 63/65 PASS(기존 실패 2건 동일).
 - 남은 작업: 커밋·푸시·Production 배포, 카카오 공유 디버거 캐시 초기화.
+- 배포: 커밋 370e3cf 푸시 후 Production 배포(dpl_V5f48vizqUSrGXKzsRFntQpDu3he). 첫 시도는 "Not authorized"로 실패, `--scope standard-of-math-s-projects`를 붙여 재시도해 성공했습니다. 운영 `/`, `/middle/`, `/elementary/`의 og:image가 og-image-v2.png를 가리키고 이미지 200(image/png), 이전 og-image.png는 404. 카카오 캐시 초기화는 미수행.
