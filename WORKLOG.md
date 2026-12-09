@@ -595,4 +595,5 @@
 - 사용자 요청: elementary.html, secondary.html 안내 페이지에도 썸네일 표시.
 - 변경 파일: elementary.html·secondary.html에 이동 대상 페이지와 같은 og:title·og:description·og:url과 페이지별 og:image(og-elementary.png / og-middle.png)·크기·alt 추가. 즉시 이동(meta refresh·location.replace)과 canonical은 그대로입니다.
 - 확인: node --test tests/*.test.cjs 63/65 PASS(기존 실패 2건 동일, 예전 주소 이동 검사 통과).
-- 남은 작업: 커밋·푸시·Production 배포, 카카오 공유 디버거에서 예전 주소 캐시 초기화.
+- 배포: 커밋 6ebcbc2 푸시 후 Production 배포(dpl_2egb7WgEnBmjLzjLCcMTC1uXGKvA). 운영 elementary.html·secondary.html 200, 페이지별 og:title·og:image 확인, 즉시 이동 유지. vercel.app 예전 주소는 308로 새 도메인 안내 페이지로 이동.
+- 남은 작업: 카카오 공유 디버거에서 예전 주소 캐시 초기화(사용자 수행).
