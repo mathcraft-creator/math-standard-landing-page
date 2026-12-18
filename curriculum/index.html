@@ -526,6 +526,7 @@ function vUniv(){
   const rgs=[...new Set(U.map(u=>u.rg))];
   app.innerHTML=`<h1>2028 대학별 권장과목</h1><p class="lead">${UNIS.length}개 대학 ${U.length.toLocaleString()}개 모집단위의 핵심·권장 과목입니다. 과목 칩을 누르면 과목 상세로, 과목으로 거르면 그 과목을 요구하는 모집단위만 남습니다.</p>
   <div class="note">핵심과목: 필수적 이수를 권장 · 권장과목: 가급적 이수를 권장. 서강대·성균관대·삼육대·상지대·건양대·위덕대·한성대는 2028 권장 이수과목을 지정하지 않았습니다.</div>
+  <div class="note"><b>더 자세히 찾아보려면</b> <a href="${location.protocol==='file:'?'../recommend/index.html':location.pathname.endsWith('/curriculum')?'./recommend/':'../recommend/'}">2028 대학별 권장과목 탐색기 →</a> 과목으로 거꾸로 찾기, 내 과목 적합도, 최대 4개 대학 비교, Excel 내보내기를 지원합니다.</div>
   <div class="tools">
    <select id="rg" aria-label="권역"><option value="">전체 권역</option>${rgs.map(r=>`<option ${st.ur===r?'selected':''}>${r}</option>`).join('')}</select>
    <select id="uu" aria-label="대학"><option value="">전체 대학</option>${UNIS.filter(u=>!st.ur||U.some(x=>x.u===u&&x.rg===st.ur)).map(u=>`<option ${st.uu===u?'selected':''}>${esc(u)}</option>`).join('')}</select>

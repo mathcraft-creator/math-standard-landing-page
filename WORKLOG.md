@@ -597,3 +597,12 @@
 - 확인: node --test tests/*.test.cjs 63/65 PASS(기존 실패 2건 동일, 예전 주소 이동 검사 통과).
 - 배포: 커밋 6ebcbc2 푸시 후 Production 배포(dpl_2egb7WgEnBmjLzjLCcMTC1uXGKvA). 운영 elementary.html·secondary.html 200, 페이지별 og:title·og:image 확인, 즉시 이동 유지. vercel.app 예전 주소는 308로 새 도메인 안내 페이지로 이동.
 - 남은 작업: 카카오 공유 디버거에서 예전 주소 캐시 초기화(사용자 수행).
+
+## 2026-12-18 2028 대학별 권장과목 탐색기 /recommend/ 추가
+
+- 사용자 요청: 새 탐색기(`2028 대학별 권장과목 탐색기.html`)를 /recommend/로 추가하고, 고교학점제 탐색관의 "대학별 권장과목 2028" 탭에서 링크.
+- 사전 비교: 새 탐색기와 기존 탐색관의 권장과목 데이터는 같은 원자료(1,358행, 47개 대학). 실질 차이는 세로 병합 셀 4행(서울시립대 3행 핵심과목, 부산대 1행 비고)으로 기존 탐색관은 빈칸, 새 탐색기는 채워져 있습니다. 기존 탐색관 데이터는 수정하지 않았습니다.
+- 변경 파일: `scripts/integrate-recommend.cjs`(원본을 읽어 `recommend/index.html` 생성, 원본 미수정), `recommend/index.html`(제목·설명·canonical·공유 메타, 학원 안내 메뉴, 본문 바로가기, 자료 이용 안내 추가, 배포되지 않는 manifest·아이콘·서비스워커·claude:search 참조 제거, 제작자 AITAMS 표기 유지), `curriculum/index.html`과 `scripts/integrate-curriculum.cjs`(2028 탭 안내 아래 새 탐색기 링크, /curriculum·/curriculum/·파일 접속별 경로 계산), `.vercelignore`(!recommend), `sitemap.xml`, `llms.txt`, `tests/recommend.test.cjs`, `tests/browser-recommend-check.cjs`.
+- 확인: node --test tests/*.test.cjs 69/71 PASS(신규 6개 통과, 기존 실패 2건 planner·rural 동일). Edge 브라우저 검수 `tests/browser-recommend-check.cjs` 26/26 PASS(390·1280: 렌더, 47개 대학·1,358행, 검색, 가로 넘침 없음, 본문 바로가기, 홈 링크, /curriculum·/curriculum/ 2028 탭 링크 이동, 스크립트 오류 없음).
+- 원본 HTML과 사용자 매뉴얼 PDF는 루트에 미추적으로 두며 배포·Git에 포함하지 않습니다. Excel 내보내기와 글꼴은 원본대로 외부 CDN에 의존합니다.
+- 남은 작업: 커밋·푸시·Production 배포와 운영 확인.

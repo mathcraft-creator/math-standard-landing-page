@@ -74,6 +74,8 @@ replace("let basket=[];try{basket=JSON.parse(localStorage.getItem('xbasket')||'[
 replace("({home:vHome,subjects:vSubjects,majors:vMajors,univ:vUniv,matrix:vMatrix,cross:vCross,basics:vBasics,search:vSearch}[v]||vHome)();", "const routes={home:vHome,subjects:vSubjects,majors:vMajors,univ:vUniv,matrix:vMatrix,cross:vCross,basics:vBasics,search:vSearch};\n  (Object.hasOwn(routes,v)?routes[v]:vHome)();");
 replace('${a} 영역', '${esc(a)} 영역');
 replace("${(s.area||[]).join('·')||'세부'} 영역 단위로 언급", "${esc((s.area||[]).join('·')||'세부')} 영역 단위로 언급");
+// Link the 2028 recommended-subject tab to the dedicated explorer at /recommend/.
+replace("서강대·성균관대·삼육대·상지대·건양대·위덕대·한성대는 2028 권장 이수과목을 지정하지 않았습니다.</div>", "서강대·성균관대·삼육대·상지대·건양대·위덕대·한성대는 2028 권장 이수과목을 지정하지 않았습니다.</div>\n  <div class=\"note\"><b>더 자세히 찾아보려면</b> <a href=\"${location.protocol==='file:'?'../recommend/index.html':location.pathname.endsWith('/curriculum')?'./recommend/':'../recommend/'}\">2028 대학별 권장과목 탐색기 →</a> 과목으로 거꾸로 찾기, 내 과목 적합도, 최대 4개 대학 비교, Excel 내보내기를 지원합니다.</div>");
 fs.mkdirSync(path.join(root, 'curriculum'), { recursive: true });
 fs.writeFileSync(path.join(root, 'curriculum/index.html'), html);
 const manifest = {
