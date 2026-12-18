@@ -623,4 +623,4 @@
 - Pretendard·IBM Plex Sans KR·Archivo 글꼴 불러오기를 제거했습니다. 본문 문구, 출처·제작자 표기, 탭·필터·데이터는 바꾸지 않았습니다.
 - 소식 빌드를 다시 실행하면 오늘 날짜 기준으로 지난 설명회가 메인 소식 띠에서 빠지는 내용 변경이 생겨, 소식 내용은 배포본으로 되돌리고 공통 바만 적용했습니다.
 - 확인: node --test tests/*.test.cjs 70/72 PASS(기존 실패 2건 planner·rural 동일). 머리말 구조를 검사하던 테스트(site-structure·school-pilot의 html 태그, jungsi·rural·recommend 링크, news 메뉴)와 브라우저 검수(jungsi·recommend·course-planner)를 공통 바 기준으로 갱신. Edge: 새 `tests/browser-site-chrome-check.cjs` 276/276, recommend 26/26, jungsi 26/26, news 36/36, course-planner 15/15 PASS. `tests/browser-curriculum-check.cjs`는 없는 원본 파일과 비교하도록 되어 있어 변경 전에도 7개 실패하는 상태입니다.
-- 남은 작업: 커밋·푸시·Production 배포와 운영 확인.
+- 배포: 커밋 be67225 푸시 후 Production 배포(dpl_9bnNcJv8jihJ2P215nvpfGEcbHuQ). 운영 assets/brand.css 200. 운영 대상 Edge 검수 site-chrome 276/276, recommend 26/26, jungsi 26/26 PASS.
