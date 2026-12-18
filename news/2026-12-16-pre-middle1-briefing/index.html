@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ko">
+<html lang="ko" data-site-page="news">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -20,22 +20,32 @@
 <link rel="stylesheet" href="../../assets/news.css">
 <meta property="og:image" content="https://math-standard.co.kr/assets/news/2026-12-16-pre-middle1-briefing.jpg">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Event","name":"수학의 기준 예비 중1 학부모 설명회","description":"풍양중·주곡중·양오중 평가계획을 함께 살펴보고, 아이에게 맞는 겨울방학 수학 공부 순서를 안내합니다.","startDate":"2026-12-16T11:00:00+09:00","endDate":"2026-12-16T11:50:00+09:00","image":"https://math-standard.co.kr/assets/news/2026-12-16-pre-middle1-briefing.jpg","url":"https://math-standard.co.kr/news/2026-12-16-pre-middle1-briefing/","eventStatus":"https://schema.org/EventScheduled","eventAttendanceMode":"https://schema.org/OfflineEventAttendanceMode","location":{"@type":"Place","name":"수학의 기준 진접본원","address":{"@type":"PostalAddress","streetAddress":"해밀예당1로 40 화성프라자 5층","addressLocality":"남양주시 진접읍","addressRegion":"경기도","addressCountry":"KR"}},"organizer":{"@type":"EducationalOrganization","name":"수학의 기준 진접본원","url":"https://math-standard.co.kr/"}}</script>
+<!-- site-chrome:head:start -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800;900&display=swap">
+<link rel="stylesheet" href="../../assets/brand.css">
+<!-- site-chrome:head:end -->
 </head>
 <body>
 <a class="skip" href="#main">본문 바로가기</a>
-<header class="nbar">
-  <div class="nin">
-    <a class="nbrand" href="../../">진접 수학 · 수학의 기준</a>
-    <nav class="nnav" aria-label="주 메뉴">
-      <a href="../../news/" aria-current="page">학원 소식</a>
-      <a href="../../blog/">블로그</a>
-      <a href="../../curriculum">고교학점제·진로 탐색</a>
-      <a href="../../rural/">농어촌 전형</a>
+<!-- site-chrome:bar:start -->
+<div class="gbar">
+  <div class="gbar-in">
+    <a class="gbar-brand" href="../../index.html"><b>수학의 기준</b><span aria-hidden="true">·</span><b>딱풀리는수학</b></a>
+    <nav class="gbar-nav" aria-label="사이트 메뉴">
+      <a href="../../elementary/">초등</a><a href="../../middle/">중·고등</a><a href="../../news/" aria-current="page">학원 소식</a><a href="../../blog/">블로그</a><span class="gbar-sep" aria-hidden="true"></span><a href="../../curriculum">고교학점제·진로 탐색</a><a href="../../curriculum/planner/">6학기 과목 설계</a><a href="../../recommend/">2028 권장과목</a><a href="../../jungsi/">2027 정시</a><a href="../../rural/">농어촌 전형</a>
     </nav>
-    <a class="ncall" href="tel:0315225431">상담 전화</a>
-    <a class="ncall kakao" href="http://pf.kakao.com/_yWFTn/chat" target="_blank" rel="noopener">카톡 상담</a>
+    <div class="gbar-cta"><a href="tel:0315225431">전화 상담</a><a class="kakao" href="http://pf.kakao.com/_yWFTn/chat" target="_blank" rel="noopener">카톡 상담</a></div>
   </div>
-</header>
+</div>
+<script>
+// File URLs do not resolve directory indexes like an HTTP static host does.
+if (location.protocol === 'file:') document.querySelectorAll('.gbar a[href]').forEach(a => { const h = a.getAttribute('href'); if (h.endsWith('/')) a.setAttribute('href', h + 'index.html'); else if (h.endsWith('curriculum')) a.setAttribute('href', h + '/index.html'); });
+// On narrow screens the menu scrolls sideways; start with the current page in view.
+(() => { const nav = document.currentScript.previousElementSibling.querySelector('.gbar-nav'), cur = nav && nav.querySelector('[aria-current]'); if (cur && nav.scrollWidth > nav.clientWidth) nav.scrollLeft = cur.offsetLeft - (nav.clientWidth - cur.offsetWidth) / 2; })();
+</script>
+<!-- site-chrome:bar:end -->
 <main id="main">
 <article class="nin detail" data-ends="2026-12-16T11:50:00+09:00" data-starts="2026-12-16T11:00:00+09:00">
   <p class="crumb"><a href="../">학원 소식</a> › 설명회</p>

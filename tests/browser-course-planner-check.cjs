@@ -153,9 +153,9 @@ const results=[],errors=[],metrics=[];
     await check('existing navigation, native back and no workbook or heavy explorer preload',async()=>{
       requests.length=0;await open();assert.ok(!requests.some(url=>/\.xlsx(?:\?|$)/.test(url)));
       assert.ok(!requests.some(url=>new URL(url).pathname==='/curriculum/index.html'));
-      await page.locator('nav a').first().click();assert.ok(page.url().endsWith('/curriculum/index.html'));
+      await page.locator('.gbar-nav a[href$="/curriculum"]').click();assert.ok(/\/curriculum(\/index\.html)?$/.test(page.url()),page.url());
       await page.goBack();await page.locator('#schoolTitle').waitFor();
-      await page.locator('nav a').last().click();assert.ok(page.url().endsWith('/middle/index.html#contact'));
+      await page.locator('footer a[href$="middle/index.html#contact"]').click();assert.ok(page.url().endsWith('/middle/index.html#contact'));
       await page.goBack();await page.locator('#schoolTitle').waitFor();
     });
     await check('failed school fetch cannot reuse the previous school recommendation',async()=>{

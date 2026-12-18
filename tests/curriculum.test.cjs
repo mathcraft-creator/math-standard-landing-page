@@ -12,7 +12,19 @@ const json = html.match(/<script id="data" type="application\/json">([\s\S]*?)<\
 const data = JSON.parse(json);
 const sha = value => crypto.createHash('sha256').update(value).digest('hex');
 
-test('curriculum: embedded data matches the complete original byte for byte', () => {
+test('curriculum: merged-cell blanks are filled from the row above, as documented', () => {
+  assert.equal(manifest.corrections.length, 4);
+  for (const { row, from, field } of manifest.corrections) {
+    assert.ok(data.U[row][field].length > 0, `row ${row} ${field}`);
+    assert.equal(data.U[row][field], data.U[from][field], `row ${row} ${field}`);
+  }
+  // Derived links follow the filled text: 화학 core subject and group counts.
+  const chemistry = data.S.find(s => s.n === '화학');
+  assert.ok(data.U[369].sc.includes(chemistry.id) && chemistry.uc.includes(369));
+  for (const s of data.S) assert.equal(s.ug, data.U.filter(u => u.groups.includes(s.g)).length, s.n);
+});
+
+test('curriculum: embedded data matches the original plus documented corrections byte for byte', () => {
   assert.equal(sha(json), manifest.jsonSha256);
   assert.equal(Buffer.byteLength(json), manifest.jsonBytes);
   assert.deepEqual(Object.fromEntries(Object.entries(data).map(([k,v]) => [k, Array.isArray(v) ? v.length : Object.keys(v).length])), manifest.counts);

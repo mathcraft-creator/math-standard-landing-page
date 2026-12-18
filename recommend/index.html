@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="ko" data-site-page="recommend">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -16,7 +16,6 @@
 <meta name="twitter:title" content="2028 대학별 권장과목 탐색기 | 수학의 기준 진접본원">
 <meta name="twitter:description" content="2028학년도 47개 대학 1,358개 모집단위의 핵심과목·권장과목을 권역·지역·대학·계열·과목으로 찾고, 내 과목 적합도와 대학 비교까지 확인하는 무료 탐색기입니다.">
 <meta name="theme-color" content="#1F3A5F">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <style>
 :root{
@@ -272,16 +271,32 @@ footer .in{max-width:1400px;margin:0 auto;padding:22px 20px;font-size:13px;color
 @media(max-width:600px){.academy-links a{font-size:13px;padding:4px 10px}.usage-note{margin:16px 12px}}
 @media print{.academy-links,.usage-note,.skip-link{display:none}}
 </style>
+<!-- site-chrome:head:start -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800;900&display=swap">
+<link rel="stylesheet" href="../assets/brand.css">
+<!-- site-chrome:head:end -->
 </head>
 <body>
 <a class="skip-link" href="#main">본문 바로가기</a>
-<nav class="academy-links" aria-label="학원 안내">
-  <a href="../index.html">수학의 기준 홈으로</a>
-  <a href="../curriculum">고교학점제·진로 탐색</a>
-  <a href="../jungsi/">2027 정시</a>
-  <a href="../rural/">농어촌 전형</a>
-  <a href="../middle/index.html#contact">학습·진학 상담 신청</a>
-</nav>
+<!-- site-chrome:bar:start -->
+<div class="gbar">
+  <div class="gbar-in">
+    <a class="gbar-brand" href="../index.html"><b>수학의 기준</b><span aria-hidden="true">·</span><b>딱풀리는수학</b></a>
+    <nav class="gbar-nav" aria-label="사이트 메뉴">
+      <a href="../elementary/">초등</a><a href="../middle/">중·고등</a><a href="../news/">학원 소식</a><a href="../blog/">블로그</a><span class="gbar-sep" aria-hidden="true"></span><a href="../curriculum">고교학점제·진로 탐색</a><a href="../curriculum/planner/">6학기 과목 설계</a><a href="../recommend/" aria-current="page">2028 권장과목</a><a href="../jungsi/">2027 정시</a><a href="../rural/">농어촌 전형</a>
+    </nav>
+    <div class="gbar-cta"><a href="tel:0315225431">전화 상담</a><a class="kakao" href="http://pf.kakao.com/_yWFTn/chat" target="_blank" rel="noopener">카톡 상담</a></div>
+  </div>
+</div>
+<script>
+// File URLs do not resolve directory indexes like an HTTP static host does.
+if (location.protocol === 'file:') document.querySelectorAll('.gbar a[href]').forEach(a => { const h = a.getAttribute('href'); if (h.endsWith('/')) a.setAttribute('href', h + 'index.html'); else if (h.endsWith('curriculum')) a.setAttribute('href', h + '/index.html'); });
+// On narrow screens the menu scrolls sideways; start with the current page in view.
+(() => { const nav = document.currentScript.previousElementSibling.querySelector('.gbar-nav'), cur = nav && nav.querySelector('[aria-current]'); if (cur && nav.scrollWidth > nav.clientWidth) nav.scrollLeft = cur.offsetLeft - (nav.clientWidth - cur.offsetWidth) / 2; })();
+</script>
+<!-- site-chrome:bar:end -->
 <header class="top">
  <div class="top-in">
   <div class="brand">

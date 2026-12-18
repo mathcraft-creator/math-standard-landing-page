@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ko">
+<html lang="ko" data-site-page="planner">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -22,14 +22,33 @@
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"WebPage","@id":"https://math-standard.co.kr/curriculum/planner/#webpage","url":"https://math-standard.co.kr/curriculum/planner/","name":"학교별 6학기 과목 선택 설계 | 수학의 기준 진접본원","inLanguage":"ko-KR","isPartOf":{"@id":"https://math-standard.co.kr/#website"},"about":{"@id":"https://math-standard.co.kr/#academy"}}
   </script>
+<!-- site-chrome:head:start -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800;900&display=swap">
+<link rel="stylesheet" href="../../assets/brand.css">
+<!-- site-chrome:head:end -->
 </head>
 <body>
   <a class="skip" href="#planner">계획 입력으로 바로가기</a>
-  <header class="site-top"><div class="wrap top-inner">
-    <a class="brand" href="../../index.html">수학의 기준<span>진접본원</span></a>
-    <nav aria-label="주 메뉴"><a href="../index.html">과목·전공 탐색관</a><a href="../../middle/index.html#contact">학습·진학 상담</a></nav>
-  </div></header>
-  <main>
+  <!-- site-chrome:bar:start -->
+<div class="gbar">
+  <div class="gbar-in">
+    <a class="gbar-brand" href="../../index.html"><b>수학의 기준</b><span aria-hidden="true">·</span><b>딱풀리는수학</b></a>
+    <nav class="gbar-nav" aria-label="사이트 메뉴">
+      <a href="../../elementary/">초등</a><a href="../../middle/">중·고등</a><a href="../../news/">학원 소식</a><a href="../../blog/">블로그</a><span class="gbar-sep" aria-hidden="true"></span><a href="../../curriculum">고교학점제·진로 탐색</a><a href="../../curriculum/planner/" aria-current="page">6학기 과목 설계</a><a href="../../recommend/">2028 권장과목</a><a href="../../jungsi/">2027 정시</a><a href="../../rural/">농어촌 전형</a>
+    </nav>
+    <div class="gbar-cta"><a href="tel:0315225431">전화 상담</a><a class="kakao" href="http://pf.kakao.com/_yWFTn/chat" target="_blank" rel="noopener">카톡 상담</a></div>
+  </div>
+</div>
+<script>
+// File URLs do not resolve directory indexes like an HTTP static host does.
+if (location.protocol === 'file:') document.querySelectorAll('.gbar a[href]').forEach(a => { const h = a.getAttribute('href'); if (h.endsWith('/')) a.setAttribute('href', h + 'index.html'); else if (h.endsWith('curriculum')) a.setAttribute('href', h + '/index.html'); });
+// On narrow screens the menu scrolls sideways; start with the current page in view.
+(() => { const nav = document.currentScript.previousElementSibling.querySelector('.gbar-nav'), cur = nav && nav.querySelector('[aria-current]'); if (cur && nav.scrollWidth > nav.clientWidth) nav.scrollLeft = cur.offsetLeft - (nav.clientWidth - cur.offsetWidth) / 2; })();
+</script>
+<!-- site-chrome:bar:end -->
+<main>
     <section class="intro"><div class="wrap intro-grid">
       <div><p class="eyebrow">COURSE PLANNER · 2027 입학생</p>
         <h1>나의 다음 학기,<br>진로에서 <em>시작하세요.</em></h1>

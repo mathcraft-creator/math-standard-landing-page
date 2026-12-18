@@ -9,6 +9,7 @@ const { BLOG_URL, fetchPosts } = require('../api/_rss.js');
 const root = path.resolve(__dirname, '..');
 const SITE = 'https://math-standard.co.kr';
 const read = f => fs.readFileSync(path.join(root, f), 'utf8');
+const { headLinks, globalBar } = require('./site-chrome.cjs');
 const write = (f, s) => { fs.mkdirSync(path.dirname(path.join(root, f)), { recursive: true }); fs.writeFileSync(path.join(root, f), s); };
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const WEEK = '일월화수목금토';
@@ -25,7 +26,7 @@ function replaceBetween(html, name, inner, file) {
 
 function page({ r, title, description, canonical, head = '', body, scripts = '' }) {
   return `<!doctype html>
-<html lang="ko">
+<html lang="ko" data-site-page="${canonical.includes('/blog/') ? 'blog' : 'news'}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -44,22 +45,11 @@ function page({ r, title, description, canonical, head = '', body, scripts = '' 
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;600;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="${r}assets/news.css">
-${head}</head>
+${head}${headLinks(r)}
+</head>
 <body>
 <a class="skip" href="#main">본문 바로가기</a>
-<header class="nbar">
-  <div class="nin">
-    <a class="nbrand" href="${r}">진접 수학 · 수학의 기준</a>
-    <nav class="nnav" aria-label="주 메뉴">
-      <a href="${r}news/"${canonical.endsWith('/news/') || canonical.includes('/news/2') ? ' aria-current="page"' : ''}>학원 소식</a>
-      <a href="${r}blog/"${canonical.endsWith('/blog/') ? ' aria-current="page"' : ''}>블로그</a>
-      <a href="${r}curriculum">고교학점제·진로 탐색</a>
-      <a href="${r}rural/">농어촌 전형</a>
-    </nav>
-    <a class="ncall" href="tel:0315225431">상담 전화</a>
-    <a class="ncall kakao" href="http://pf.kakao.com/_yWFTn/chat" target="_blank" rel="noopener">카톡 상담</a>
-  </div>
-</header>
+${globalBar(r, canonical.includes('/blog/') ? 'blog' : 'news')}
 <main id="main">
 ${body}
 </main>

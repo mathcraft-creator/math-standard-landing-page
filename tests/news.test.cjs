@@ -65,7 +65,7 @@ test('news: the 12/16 briefing shows on the main page and the middle page', () =
   const strip = index.match(/<!-- news:start -->([\s\S]*?)<!-- news:end -->/)[1];
   assert.match(strip, /href="\.\/news\/2026-12-16-pre-middle1-briefing\/"/);
   assert.match(strip, /12월 16일\(수\) 오전 11시 · 예비 중1 학부모 설명회/);
-  assert.match(index, /<nav class="explorer-nav"[^>]*><a href="\.\/news\/">학원 소식<\/a><a href="\.\/blog\/">블로그<\/a>/);
+  assert.match(index, /<nav class="gbar-nav"[^>]*>\s*<a href="\.\/elementary\/">초등<\/a><a href="\.\/middle\/">중·고등<\/a><a href="\.\/news\/">학원 소식<\/a><a href="\.\/blog\/">블로그<\/a>/);
   assert.ok(index.includes('<script src="./assets/news.js" defer></script>'));
   const middle = read('middle/index.html').match(/<!-- news:start -->([\s\S]*?)<!-- news:end -->/)[1];
   const hrefs = [...middle.matchAll(/<a href="([^"]+)"/g)].map(m => m[1]);

@@ -67,7 +67,7 @@ for (const page of [
 ]) {
   test(`${page.file}: complete metadata, structured data, and local resources`, () => {
     const html = read(page.file);
-    assert.match(html, /<html lang="ko">/);
+    assert.match(html, /<html lang="ko"(?: data-site-page="[a-z]+")?>/);
     assert.match(html, /<title>[^<]+<\/title>/);
     assert.match(html, /<meta name="description"\s+content="[^"]+"/);
     assert.ok(html.includes(`<link rel="canonical" href="${page.canonical}"`));

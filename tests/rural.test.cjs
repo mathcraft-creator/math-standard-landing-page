@@ -24,7 +24,8 @@ test('rural: original attribution and the final-guideline warning are kept', () 
 });
 
 test('rural: academy links point at existing pages', () => {
-  const nav = html.match(/<nav class="academy-links"[\s\S]*?<\/nav>/)[0];
+  // The shared global bar replaced the per-explorer academy link row.
+  const nav = html.match(/<div class="gbar">[\s\S]*?<\/nav>/)[0];
   for (const href of nav.match(/href="([^"]+)"/g).map(h => h.slice(6, -1))) {
     const target = path.join(root, 'rural', href.split('#')[0]);
     const exists = fs.existsSync(target) && (fs.statSync(target).isFile() || fs.existsSync(path.join(target, 'index.html')));

@@ -2,8 +2,36 @@
   "original": "2022개정_과목전공_교차탐색관.html",
   "originalBytes": 3595960,
   "originalSha256": "b1f4cbe0581c32f943ce6a3c855d63b0eb53bb48a0d9ce01b1a1fb3cb03392bf",
-  "jsonBytes": 3528623,
-  "jsonSha256": "d325060c7fb21cde5c15afd612d467035a9c47a9f267aabbdb8b28dcad94ee72",
+  "originalJsonBytes": 3528623,
+  "originalJsonSha256": "d325060c7fb21cde5c15afd612d467035a9c47a9f267aabbdb8b28dcad94ee72",
+  "jsonBytes": 3528822,
+  "jsonSha256": "fa8cf949872e7e60e4d4259ea1a755256cbc864cce6b9a29a21028a9674314ec",
+  "corrections": [
+    {
+      "row": 366,
+      "from": 365,
+      "field": "core",
+      "reason": "서울시립대 도시사회학과: 위 행(도시행정학과)과 병합된 핵심과목"
+    },
+    {
+      "row": 369,
+      "from": 368,
+      "field": "core",
+      "reason": "서울시립대 신소재공학과: 위 행(화학공학과)과 병합된 핵심과목"
+    },
+    {
+      "row": 373,
+      "from": 372,
+      "field": "core",
+      "reason": "서울시립대 인공지능학과: 위 행(컴퓨터과학부)과 병합된 핵심과목"
+    },
+    {
+      "row": 692,
+      "from": 691,
+      "field": "note",
+      "reason": "부산대 자연과학대학 통계학과: 위 행(수학과)과 병합된 비고"
+    }
+  ],
   "counts": {
     "S": 290,
     "U": 1358,

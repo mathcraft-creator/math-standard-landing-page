@@ -31,7 +31,8 @@ test('recommend: references to files that are not shipped are removed', () => {
 });
 
 test('recommend: academy links point at existing pages', () => {
-  const nav = html.match(/<nav class="academy-links"[\s\S]*?<\/nav>/)[0];
+  // The shared global bar replaced the per-explorer academy link row.
+  const nav = html.match(/<div class="gbar">[\s\S]*?<\/nav>/)[0];
   for (const href of nav.match(/href="([^"]+)"/g).map(h => h.slice(6, -1))) {
     const target = path.join(root, 'recommend', href.split('#')[0]);
     const exists = fs.existsSync(target) && (fs.statSync(target).isFile() || fs.existsSync(path.join(target, 'index.html')));

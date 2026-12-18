@@ -606,3 +606,21 @@
 - 확인: node --test tests/*.test.cjs 69/71 PASS(신규 6개 통과, 기존 실패 2건 planner·rural 동일). Edge 브라우저 검수 `tests/browser-recommend-check.cjs` 26/26 PASS(390·1280: 렌더, 47개 대학·1,358행, 검색, 가로 넘침 없음, 본문 바로가기, 홈 링크, /curriculum·/curriculum/ 2028 탭 링크 이동, 스크립트 오류 없음).
 - 원본 HTML과 사용자 매뉴얼 PDF는 루트에 미추적으로 두며 배포·Git에 포함하지 않습니다. Excel 내보내기와 글꼴은 원본대로 외부 CDN에 의존합니다.
 - 배포: 커밋 edcfbd9 푸시 후 Production 배포(dpl_8QqBbsWAmfPZRvCrgZ9RhXbobaGW). 운영 /recommend/·/recommend 200, sitemap에 /recommend/ 포함, 원본 HTML 404. 운영 대상 tests/browser-recommend-check.cjs 26/26 PASS.
+
+## 2026-12-18 탐색관 권장과목 빈칸 4행 채움
+
+- 사용자 요청: 고교학점제 탐색관 "대학별 권장과목 2028" 탭의 빈칸 4행을 새 권장과목 탐색기 기준으로 채움.
+- 대상: 서울시립대 도시사회학과·신소재공학과·인공지능학과 핵심과목, 부산대 자연과학대학 통계학과 비고. 모두 원자료에서 바로 위 행과 세로 병합된 칸이며, 새 탐색기 값과 위 행 값이 같음을 확인했습니다.
+- 변경 파일: `scripts/curriculum-corrections.cjs`(수정 목록과 적용 함수), `curriculum/index.html`(내장 JSON), `scripts/integrate-curriculum.cjs`(재생성 시 같은 수정 적용), `docs/curriculum-source-manifest.json`(원본 JSON 해시는 originalJson*로 보존, 수정본 해시와 corrections 기록), `tests/curriculum.test.cjs`.
+- 함께 맞춘 파생값: 신소재공학과 핵심과목 칩(화학)과 화학·물질과 에너지·화학 반응의 세계의 모집단위 역연결, 교과군별 모집단위 수(수학 533→536, 국어 386→387, 사회 347→348, 영어 442→443). 그 밖의 데이터는 변하지 않음을 비교로 확인했습니다.
+- 확인: Edge로 /curriculum#univ에서 4행 표시와 화학 과목 필터의 신소재공학과 포함 확인, 스크립트 오류 없음.
+
+## 2026-12-18 사이트 디자인 통일
+
+- 사용자 요청: 내용·출처 표기·구성은 유지하고 디자인 요소만 통일, 페이지별 테마 색은 유지. 결정: 글꼴 Noto Sans KR, 공통 상단 바 추가, 전체 페이지 적용. 계획: `docs/2026-12-18-design-unification-plan.md`.
+- 변경 파일: `assets/brand.css`(공통 토큰·상단 바·글꼴·초점 표시·각진 요소 모서리·자료 이용 안내 상자), `scripts/site-chrome.cjs`, `scripts/apply-site-chrome.cjs`, `scripts/build-news.cjs`(템플릿을 공통 바로 교체), 13개 페이지(메인·초등·중고등·소식 2·블로그·탐색관·6학기 설계·권장과목·정시·농어촌·풍양중 학교·시험 분석).
+- 공통 바가 대신한 기존 사이트 메뉴: 탐색기 4곳의 academy-links, 소식·블로그 nbar, 6학기 설계 site-top, 풍양중 site-header. 메인·초등·중고등은 자체 머리말을 유지하고 다른 페이지로 가는 링크만 공통 바로 옮겼습니다(중고등 1280px에서 상담 버튼이 둘째 줄로 밀리던 문제 해소). 세 페이지는 자체 상담 버튼이 있어 공통 바의 상담 버튼을 숨깁니다.
+- Pretendard·IBM Plex Sans KR·Archivo 글꼴 불러오기를 제거했습니다. 본문 문구, 출처·제작자 표기, 탭·필터·데이터는 바꾸지 않았습니다.
+- 소식 빌드를 다시 실행하면 오늘 날짜 기준으로 지난 설명회가 메인 소식 띠에서 빠지는 내용 변경이 생겨, 소식 내용은 배포본으로 되돌리고 공통 바만 적용했습니다.
+- 확인: node --test tests/*.test.cjs 70/72 PASS(기존 실패 2건 planner·rural 동일). 머리말 구조를 검사하던 테스트(site-structure·school-pilot의 html 태그, jungsi·rural·recommend 링크, news 메뉴)와 브라우저 검수(jungsi·recommend·course-planner)를 공통 바 기준으로 갱신. Edge: 새 `tests/browser-site-chrome-check.cjs` 276/276, recommend 26/26, jungsi 26/26, news 36/36, course-planner 15/15 PASS. `tests/browser-curriculum-check.cjs`는 없는 원본 파일과 비교하도록 되어 있어 변경 전에도 7개 실패하는 상태입니다.
+- 남은 작업: 커밋·푸시·Production 배포와 운영 확인.

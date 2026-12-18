@@ -42,10 +42,10 @@ fs.mkdirSync(out, { recursive: true });
       await page.locator('.skip-link').focus();
       await page.keyboard.press('Enter');
       check(`${label} skip link keeps route`, await page.evaluate(() => location.hash) === hash);
-      await page.locator('.academy-links a', { hasText: '홈으로' }).click();
+      await page.locator('.gbar-brand').click();
       await page.waitForLoadState();
       check(`${label} home link`, new URL(page.url()).pathname.replace(/index\.html$/, '') === '/');
-      for (const [from, sel] of [['/', '.explorer-nav a[href="./jungsi/"]'], ['/middle/', 'a[href="../jungsi/"] >> visible=true']]) {
+      for (const [from, sel] of [['/', '.gbar-nav a[href="./jungsi/"]'], ['/middle/', 'a[href="../jungsi/"] >> visible=true']]) {
         await page.goto(base + from);
         const link = page.locator(sel).first();
         if (await link.isVisible()) { await link.click(); await page.waitForLoadState(); }

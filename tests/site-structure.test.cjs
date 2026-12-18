@@ -15,7 +15,7 @@ for (const page of pages) {
     const html = read(page);
     const dir = path.dirname(path.join(root, page));
     assert.equal((html.match(/<div\b/g) || []).length, (html.match(/<\/div>/g) || []).length, 'all layout containers must close');
-    assert.match(html, /<html lang="ko">/);
+    assert.match(html, /<html lang="ko"(?: data-site-page="[a-z]+")?>/);
     assert.equal((html.match(/<h1\b/g) || []).length, 1);
     const ids = [...html.matchAll(/\bid="([^"]+)"/g)].map((m) => m[1]);
     assert.equal(new Set(ids).size, ids.length, 'duplicate IDs');

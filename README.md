@@ -4,6 +4,13 @@
 
 운영 주소: **https://math-standard.co.kr**. 2026-11-25 CLAUDE의 최신 main(`ec41492`)에 있는 도메인·검색엔진 인증·308 이동 설정을 현재 작업과 통합하고, 탐색관과 4개교 6학기 추천까지 Production 배포했습니다. 옛 vercel.app과 www는 새 주소로 이동합니다. 소스는 현재 작업 폴더에서 CLI로 배포했으며 이번 작업에서 Git 커밋·push는 하지 않았습니다.
 
+## 공통 디자인 (2026-12-18)
+
+- 모든 페이지 위에 같은 공통 상단 바가 있고, 글꼴은 Noto Sans KR 하나입니다. 공통 스타일은 `assets/brand.css`, 상단 바 내용은 `scripts/site-chrome.cjs`에 있습니다.
+- 페이지에 넣기: `node scripts/apply-site-chrome.cjs`(다시 실행해도 결과가 같음). 탐색기 생성 스크립트(`scripts/integrate-*.cjs`)를 다시 돌린 뒤에는 이 스크립트를 이어서 실행합니다. 소식·블로그(`scripts/build-news.cjs`)는 템플릿에 공통 바가 들어 있습니다.
+- 페이지별 테마 색은 각 페이지에 남아 있습니다. 검수: `node tests/browser-site-chrome-check.cjs`(13개 페이지, 390·1280px). 계획과 결정은 [디자인 통일 계획](docs/2026-12-18-design-unification-plan.md).
+- 탐색관 2028 권장과목의 병합 셀 빈칸 4행은 `scripts/curriculum-corrections.cjs`로 위 행 값을 채웁니다. 원본 대비 수정 내역은 [manifest](docs/curriculum-source-manifest.json)의 corrections에 있습니다.
+
 ## 과목·전공 교차 탐색관 (2026-11-20 로컬 통합)
 
 - 탐색관: `curriculum/index.html`. Vercel의 `/curriculum`, `/curriculum/` 명시적 rewrite를 설정했습니다. 실제 Vercel 응답은 Preview 배포 후 확인해야 합니다.

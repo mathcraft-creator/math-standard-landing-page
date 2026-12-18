@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ko">
+<html lang="ko" data-site-page="school">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -93,25 +93,34 @@
     ]
   }
   </script>
+<!-- site-chrome:head:start -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800;900&display=swap">
+<link rel="stylesheet" href="../../../assets/brand.css">
+<!-- site-chrome:head:end -->
 </head>
 <body data-exam-id="pungyang-middle-2026-g3-s1-final">
   <a class="skip-link" href="#main">본문 바로가기</a>
-  <header class="site-header">
-    <div class="wrap header-inner">
-      <a class="brand" href="../../../index.html" aria-label="수학의 기준 · 딱풀리는수학 홈">
-        <img src="../../../assets/math-standard-name.jpg" alt="수학의 기준" width="108" height="40">
-        <span class="brand-text"><strong>딱풀리는수학 · 수학의 기준</strong>진접에서 함께 자라는 수학</span>
-      </a>
-      <nav class="menu" aria-label="주 메뉴">
-        <a class="nav-home" href="../../../index.html">홈</a>
-        <a href="../../../elementary/">초등</a>
-        <a href="../../../middle/">중·고등</a>
-        <a class="nav-contact" href="../../../middle/#contact">상담하기</a>
-      </nav>
-    </div>
-  </header>
 
-  <main id="main">
+  <!-- site-chrome:bar:start -->
+<div class="gbar">
+  <div class="gbar-in">
+    <a class="gbar-brand" href="../../../index.html"><b>수학의 기준</b><span aria-hidden="true">·</span><b>딱풀리는수학</b></a>
+    <nav class="gbar-nav" aria-label="사이트 메뉴">
+      <a href="../../../elementary/">초등</a><a href="../../../middle/">중·고등</a><a href="../../../news/">학원 소식</a><a href="../../../blog/">블로그</a><span class="gbar-sep" aria-hidden="true"></span><a href="../../../curriculum">고교학점제·진로 탐색</a><a href="../../../curriculum/planner/">6학기 과목 설계</a><a href="../../../recommend/">2028 권장과목</a><a href="../../../jungsi/">2027 정시</a><a href="../../../rural/">농어촌 전형</a>
+    </nav>
+    <div class="gbar-cta"><a href="tel:0315225431">전화 상담</a><a class="kakao" href="http://pf.kakao.com/_yWFTn/chat" target="_blank" rel="noopener">카톡 상담</a></div>
+  </div>
+</div>
+<script>
+// File URLs do not resolve directory indexes like an HTTP static host does.
+if (location.protocol === 'file:') document.querySelectorAll('.gbar a[href]').forEach(a => { const h = a.getAttribute('href'); if (h.endsWith('/')) a.setAttribute('href', h + 'index.html'); else if (h.endsWith('curriculum')) a.setAttribute('href', h + '/index.html'); });
+// On narrow screens the menu scrolls sideways; start with the current page in view.
+(() => { const nav = document.currentScript.previousElementSibling.querySelector('.gbar-nav'), cur = nav && nav.querySelector('[aria-current]'); if (cur && nav.scrollWidth > nav.clientWidth) nav.scrollLeft = cur.offsetLeft - (nav.clientWidth - cur.offsetWidth) / 2; })();
+</script>
+<!-- site-chrome:bar:end -->
+<main id="main">
     <section class="sub-hero pilot-hero">
       <div class="wrap">
         <div class="breadcrumb"><a href="../../../index.html">홈</a><span>/</span><a href="../../../schools/pungyang-middle/">풍양중 수학</a><span>/</span><span>2026 중3 1학기 기말고사</span></div>

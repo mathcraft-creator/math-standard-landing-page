@@ -1,0 +1,140 @@
+/* Shared design layer for every page: one font, one global bar, one shape scale and one focus style.
+   Page theme colours stay with each page; only shared elements and shapes are aligned here.
+   Added by scripts/apply-site-chrome.cjs after each page's own styles. */
+:root {
+  --site-navy: #13233f;
+  --site-navy-2: #1d3156;
+  --site-gold: #d7bc73;
+  --site-ink: #12233e;
+  --site-line: #dce3ec;
+  --site-font: "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+  --site-r-sm: 8px;   /* buttons, inputs, chips that are not pills */
+  --site-r-md: 12px;  /* cards, panels */
+  --site-r-pill: 999px;
+}
+
+/* One typeface. Pages and embedded explorers set their own families; this wins on purpose.
+   Icons are SVG, so nothing here depends on an icon font. */
+html body,
+html body *:not(svg):not(svg *):not(code):not(pre):not(kbd):not(samp) {
+  font-family: var(--site-font) !important;
+}
+
+/* One keyboard focus style across pages. */
+html body :focus-visible {
+  outline: 3px solid var(--site-gold);
+  outline-offset: 2px;
+}
+
+/* ---------- Global bar ---------- */
+.gbar {
+  position: relative;
+  z-index: 60;
+  background: var(--site-navy);
+  color: #fff;
+  font-size: 14px;
+  line-height: 1.3;
+}
+.gbar-in {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0 20px;
+  min-height: 52px;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+.gbar a { color: #fff; text-decoration: none; }
+.gbar-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex: 0 0 auto;
+  font-size: 15px;
+  white-space: nowrap;
+}
+.gbar-brand b { font-weight: 800; }
+.gbar-brand span { color: var(--site-gold); font-weight: 800; }
+.gbar-nav {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.gbar-nav::-webkit-scrollbar { display: none; }
+.gbar-nav a {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  min-height: 52px;
+  padding: 0 9px;
+  color: #d6deea;
+  font-weight: 500;
+  white-space: nowrap;
+  border-bottom: 3px solid transparent;
+  border-top: 3px solid transparent;
+}
+.gbar-nav a:hover { color: #fff; }
+.gbar-nav a[aria-current="page"] { color: #fff; font-weight: 700; border-bottom-color: var(--site-gold); }
+.gbar-sep { flex: 0 0 auto; width: 1px; height: 16px; margin: 0 6px; background: #4a5b78; }
+.gbar-cta { display: flex; gap: 6px; flex: 0 0 auto; }
+.gbar-cta a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 34px;
+  padding: 0 12px;
+  border: 1px solid var(--site-gold);
+  border-radius: var(--site-r-sm);
+  color: #f4dd9d;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.gbar-cta a.kakao { background: #fee500; border-color: #fee500; color: #191919; }
+@media (max-width: 1100px) {
+  .gbar-in { flex-wrap: wrap; row-gap: 0; padding-top: 8px; }
+  .gbar-nav { order: 3; flex-basis: 100%; margin: 0 -9px; }
+  .gbar-nav a { min-height: 42px; }
+  .gbar-cta { margin-left: auto; }
+}
+@media (max-width: 420px) {
+  .gbar-in { padding-left: 14px; padding-right: 14px; gap: 10px; }
+  .gbar-brand { font-size: 14px; }
+  .gbar-cta a { padding: 0 9px; font-size: 13px; }
+}
+@media print { .gbar { display: none; } }
+
+/* ---------- Shared shapes on pages that used square corners ----------
+   Only elements measured at 0px are rounded; pills, segmented controls and chart bars keep their shapes. */
+html body .skip-link,
+html body .skip { border-radius: var(--site-r-sm); }
+
+[data-site-page="curriculum"] #q,
+[data-site-page="curriculum"] #app input[type="search"],
+[data-site-page="curriculum"] #app input[type="text"],
+[data-site-page="curriculum"] #app select,
+[data-site-page="curriculum"] #app .fbtn,
+[data-site-page="curriculum"] #app .note { border-radius: var(--site-r-sm); }
+[data-site-page="curriculum"] #app .paths button,
+[data-site-page="curriculum"] #app a.card { border-radius: var(--site-r-md); }
+[data-site-page="curriculum"] #app .badge { border-radius: 6px; }
+[data-site-page="jungsi"] .guide { border-radius: var(--site-r-md); }
+[data-site-page="planner"] .message { border-radius: var(--site-r-sm); }
+
+/* The data-use notice on every explorer: one card shape, each page keeps its own text colours. */
+[data-site-page] aside.usage-note {
+  border: 1px solid var(--site-line);
+  border-radius: var(--site-r-md);
+  background: #fff;
+  padding: 14px 16px;
+  font-size: 13.5px;
+  line-height: 1.65;
+}
+
+/* Home, elementary and middle carry large consultation buttons in their own header; avoid a second pair. */
+[data-site-page="home"] .gbar-cta,
+[data-site-page="elementary"] .gbar-cta,
+[data-site-page="middle"] .gbar-cta { display: none; }

@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ko">
+<html lang="ko" data-site-page="elementary">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -425,8 +425,31 @@ footer { padding: 30px 0 110px; color: var(--muted); font-size: 14px; border-top
 </script>
 <link rel="stylesheet" href="../assets/curriculum-entry.css">
 <script src="../assets/curriculum-entry.js" defer></script>
+<!-- site-chrome:head:start -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800;900&display=swap">
+<link rel="stylesheet" href="../assets/brand.css">
+<!-- site-chrome:head:end -->
 </head>
 <body>
+<!-- site-chrome:bar:start -->
+<div class="gbar">
+  <div class="gbar-in">
+    <a class="gbar-brand" href="../index.html"><b>수학의 기준</b><span aria-hidden="true">·</span><b>딱풀리는수학</b></a>
+    <nav class="gbar-nav" aria-label="사이트 메뉴">
+      <a href="../elementary/" aria-current="page">초등</a><a href="../middle/">중·고등</a><a href="../news/">학원 소식</a><a href="../blog/">블로그</a><span class="gbar-sep" aria-hidden="true"></span><a href="../curriculum">고교학점제·진로 탐색</a><a href="../curriculum/planner/">6학기 과목 설계</a><a href="../recommend/">2028 권장과목</a><a href="../jungsi/">2027 정시</a><a href="../rural/">농어촌 전형</a>
+    </nav>
+    <div class="gbar-cta"><a href="tel:0315225431">전화 상담</a><a class="kakao" href="http://pf.kakao.com/_yWFTn/chat" target="_blank" rel="noopener">카톡 상담</a></div>
+  </div>
+</div>
+<script>
+// File URLs do not resolve directory indexes like an HTTP static host does.
+if (location.protocol === 'file:') document.querySelectorAll('.gbar a[href]').forEach(a => { const h = a.getAttribute('href'); if (h.endsWith('/')) a.setAttribute('href', h + 'index.html'); else if (h.endsWith('curriculum')) a.setAttribute('href', h + '/index.html'); });
+// On narrow screens the menu scrolls sideways; start with the current page in view.
+(() => { const nav = document.currentScript.previousElementSibling.querySelector('.gbar-nav'), cur = nav && nav.querySelector('[aria-current]'); if (cur && nav.scrollWidth > nav.clientWidth) nav.scrollLeft = cur.offsetLeft - (nav.clientWidth - cur.offsetWidth) / 2; })();
+</script>
+<!-- site-chrome:bar:end -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="i-phone" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></symbol>
   <symbol id="i-pin" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
@@ -445,7 +468,6 @@ footer { padding: 30px 0 110px; color: var(--muted); font-size: 14px; border-top
       <a href="#start">입학안내</a>
       <a href="#news">학원소식</a>
       <a href="#system">재원생관리</a>
-      <a href="../curriculum">고교학점제·진로 탐색</a>
     </nav>
     <a class="call" href="tel:0315225431"><svg class="ico sm"><use href="#i-phone"/></svg>상담 전화하기</a>
   </div>

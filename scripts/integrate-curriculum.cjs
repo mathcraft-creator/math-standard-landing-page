@@ -2,6 +2,7 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const crypto = require('node:crypto');
+const { applyCurriculumCorrections, corrections } = require('./curriculum-corrections.cjs');
 const root = path.resolve(__dirname, '..');
 const original = '2022개정_과목전공_교차탐색관.html';
 const input = fs.readFileSync(path.join(root, original));
@@ -76,11 +77,18 @@ replace('${a} 영역', '${esc(a)} 영역');
 replace("${(s.area||[]).join('·')||'세부'} 영역 단위로 언급", "${esc((s.area||[]).join('·')||'세부')} 영역 단위로 언급");
 // Link the 2028 recommended-subject tab to the dedicated explorer at /recommend/.
 replace("서강대·성균관대·삼육대·상지대·건양대·위덕대·한성대는 2028 권장 이수과목을 지정하지 않았습니다.</div>", "서강대·성균관대·삼육대·상지대·건양대·위덕대·한성대는 2028 권장 이수과목을 지정하지 않았습니다.</div>\n  <div class=\"note\"><b>더 자세히 찾아보려면</b> <a href=\"${location.protocol==='file:'?'../recommend/index.html':location.pathname.endsWith('/curriculum')?'./recommend/':'../recommend/'}\">2028 대학별 권장과목 탐색기 →</a> 과목으로 거꾸로 찾기, 내 과목 적합도, 최대 4개 대학 비교, Excel 내보내기를 지원합니다.</div>");
+// Fill the merged-cell blanks documented in curriculum-corrections.cjs; everything else stays byte for byte.
+const correctedData = JSON.stringify(applyCurriculumCorrections(JSON.parse(rawData)));
+// Split/join: the JSON may contain `$` sequences that String.replace would interpret.
+if (html.split(rawData).length !== 2) throw new Error('Embedded data not found exactly once');
+html = html.split(rawData).join(correctedData);
 fs.mkdirSync(path.join(root, 'curriculum'), { recursive: true });
 fs.writeFileSync(path.join(root, 'curriculum/index.html'), html);
 const manifest = {
   original, originalBytes: input.length, originalSha256: sha(input),
-  jsonBytes: Buffer.byteLength(rawData), jsonSha256: sha(rawData),
+  originalJsonBytes: Buffer.byteLength(rawData), originalJsonSha256: sha(rawData),
+  jsonBytes: Buffer.byteLength(correctedData), jsonSha256: sha(correctedData),
+  corrections: corrections.map(({ row, from, field, reason }) => ({ row, from, field, reason })),
   counts: Object.fromEntries(Object.entries(data).map(([key, value]) => [key, Array.isArray(value) ? value.length : Object.keys(value).length])),
   universities: new Set(data.U.map(u => u.u)).size,
   representativeUnits: new Set(data.R.map(r => r.m)).size

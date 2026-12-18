@@ -39,7 +39,7 @@ fs.mkdirSync(out, { recursive: true });
       await page.locator('.skip-link').focus();
       await page.keyboard.press('Enter');
       check(`${label} skip link focuses main`, await page.evaluate(() => document.activeElement === document.querySelector('main')));
-      await page.locator('.academy-links a', { hasText: '홈으로' }).click();
+      await page.locator('.gbar-brand').click();
       await page.waitForLoadState();
       check(`${label} home link`, new URL(page.url()).pathname.replace(/index\.html$/, '') === '/');
       for (const from of ['/curriculum', '/curriculum/']) {
