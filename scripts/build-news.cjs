@@ -210,7 +210,7 @@ ${upcoming.map(i => `    <a class="news-item" href="./news/${i.slug}/" data-ends
   // middle page 학원소식
   let middle = read('middle/index.html');
   middle = replaceBetween(middle, 'news', `${upcoming.map(i => `      <li data-card data-ends="${i.endsAt}"><a href="../news/${i.slug}/"><span class="tag">${esc(i.kind)}</span><b>${esc(when(i))} ${esc(i.title)}</b><span class="meta"><time datetime="${i.startsAt.slice(0, 10)}">${i.startsAt.slice(0, 10)}</time><svg class="ico sm"><use href="#i-arrow"/></svg></span></a></li>`).join('\n')}
-${posts.filter(p => !upcoming.some(i => i.blogUrl === p.url)).slice(0, 3 - Math.min(upcoming.length, 1)).map(p => `      <li data-card><a href="${esc(p.url)}" target="_blank" rel="noopener"><span class="tag">블로그</span><b>${esc(p.title)}</b><span class="meta"><time>${p.date}</time><svg class="ico sm"><use href="#i-arrow"/></svg></span></a></li>`).join('\n')}`, 'middle/index.html');
+${posts.filter(p => !items.some(i => i.blogUrl === p.url)).slice(0, 3 - Math.min(upcoming.length, 1)).map(p => `      <li data-card><a href="${esc(p.url)}" target="_blank" rel="noopener"><span class="tag">블로그</span><b>${esc(p.title)}</b><span class="meta"><time>${p.date}</time><svg class="ico sm"><use href="#i-arrow"/></svg></span></a></li>`).join('\n')}`, 'middle/index.html');
   write('middle/index.html', middle);
 
   console.log(JSON.stringify({ upcoming: upcoming.map(i => i.slug), past: past.length, posts: posts.length, categories: cats }));

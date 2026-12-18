@@ -60,11 +60,10 @@ test('news: each item has a detail page with event data and booking link', () =>
   }
 });
 
-test('news: the 12/16 briefing shows on the main page and the middle page', () => {
+test('news: the ended 12/16 briefing left the main strip and the middle list', () => {
   const index = read('index.html');
   const strip = index.match(/<!-- news:start -->([\s\S]*?)<!-- news:end -->/)[1];
-  assert.match(strip, /href="\.\/news\/2026-12-16-pre-middle1-briefing\/"/);
-  assert.match(strip, /12월 16일\(수\) 오전 11시 · 예비 중1 학부모 설명회/);
+  assert.equal(strip.trim(), '', 'no strip once every event has ended');
   assert.match(index, /<nav class="gbar-nav"[^>]*>\s*<a href="\.\/elementary\/">초등<\/a><a href="\.\/middle\/">중·고등<\/a><a href="\.\/news\/">학원 소식<\/a><a href="\.\/blog\/">블로그<\/a>/);
   assert.ok(index.includes('<script src="./assets/news.js" defer></script>'));
   const middle = read('middle/index.html').match(/<!-- news:start -->([\s\S]*?)<!-- news:end -->/)[1];
@@ -72,6 +71,9 @@ test('news: the 12/16 briefing shows on the main page and the middle page', () =
   assert.equal(hrefs.length, 3);
   assert.equal(new Set(hrefs).size, 3);
   assert.ok(!hrefs.includes('https://blog.naver.com/standrad-of-math'), 'posts link to the article, not the blog home');
+  assert.ok(!hrefs.some(h => h.includes('/news/') || h.includes('224484824618')), 'the ended event and its promo post stay off the list');
+  const newsPage = read('news/index.html');
+  assert.match(newsPage, /<ul class="ngrid" data-past>\s*<li class="ncard" data-ends="2026-12-16T11:50:00\+09:00"/);
 });
 
 test('news: blog page lists real posts with topic filters', () => {

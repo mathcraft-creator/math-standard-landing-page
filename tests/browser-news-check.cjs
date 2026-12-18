@@ -22,26 +22,25 @@ fs.mkdirSync(out, { recursive: true });
       const page = await ctx.newPage();
       const errors = [];
       page.on('pageerror', e => errors.push(e.message));
-      await page.clock.setFixedTime(new Date('2026-11-26T12:00:00+09:00'));
+      // The pages are built after the 12/16 briefing ended: no strip, the event sits in 지난 소식.
+      await page.clock.setFixedTime(new Date('2026-12-18T12:00:00+09:00'));
 
       await page.goto(base + '/');
-      const strip = page.locator('[data-news-strip] .news-item');
-      check(`${label} main strip shows the briefing`, await strip.count() === 1 && await strip.isVisible());
-      check(`${label} main strip D-day`, (await strip.locator('[data-dday]').textContent()) === 'D-20');
+      check(`${label} main has no ended-event strip`, await page.locator('[data-news-strip]').count() === 0);
       check(`${label} main no overflow`, await overflow(page) <= 0);
       await page.screenshot({ path: path.join(out, `main-${label}.png`) });
-      await strip.click();
-      await page.waitForURL(/\/news\/2026-12-16-pre-middle1-briefing\/$/);
-      const poster = await page.locator('img.poster').evaluate(i => i.complete && i.naturalWidth);
-      check(`${label} detail opens from strip, poster loads`, poster === 800);
-      check(`${label} detail booking link`, await page.locator('[data-apply] a.primary').getAttribute('href') === 'https://booking.kakao.com/short/PQCG-dZ-e-');
-      check(`${label} detail no overflow`, await overflow(page) <= 0);
-      await page.screenshot({ path: path.join(out, `detail-${label}.png`), fullPage: true });
 
       await page.goto(base + '/news/');
-      check(`${label} news list upcoming card`, await page.locator('[data-upcoming] .ncard').count() === 1 && await page.locator('[data-past-wrap]').isHidden());
+      check(`${label} news: briefing in 지난 소식`, await page.locator('[data-upcoming] .ncard').count() === 0 && await page.locator('[data-past] .ncard').count() === 1 && await page.locator('[data-past-wrap]').isVisible() && await page.locator('[data-empty]').isVisible());
       check(`${label} news no overflow`, await overflow(page) <= 0);
       await page.screenshot({ path: path.join(out, `news-${label}.png`), fullPage: true });
+      await page.locator('[data-past] .ncard a').click();
+      await page.waitForURL(/\/news\/2026-12-16-pre-middle1-briefing\/$/);
+      const poster = await page.locator('img.poster').evaluate(i => i.complete && i.naturalWidth);
+      check(`${label} detail opens from 지난 소식, poster loads`, poster === 800);
+      check(`${label} ended: detail hides booking`, await page.locator('[data-ended]').isVisible() && await page.locator('[data-apply]').isHidden());
+      check(`${label} detail no overflow`, await overflow(page) <= 0);
+      await page.screenshot({ path: path.join(out, `detail-${label}.png`), fullPage: true });
 
       await page.goto(base + '/blog/');
       const all = await page.locator('.pcard:visible').count();
@@ -58,21 +57,11 @@ fs.mkdirSync(out, { recursive: true });
       await page.screenshot({ path: path.join(out, `blog-${label}.png`) });
 
       await page.goto(base + '/middle/');
-      check(`${label} middle news list`, await page.locator('#news .posts li').count() === 3);
+      const middleLinks = await page.locator('#news .posts li a').evaluateAll(as => as.map(a => a.getAttribute('href')));
+      check(`${label} middle news: 3 blog posts, no ended event`, middleLinks.length === 3 && !middleLinks.some(h => h.includes('/news/') || h.includes('224484824618')), JSON.stringify(middleLinks));
       await page.locator('#news').scrollIntoViewIfNeeded();
       await page.waitForTimeout(600);
       await page.locator('#news').screenshot({ path: path.join(out, `middle-news-${label}.png`) });
-
-      // After the event ends the listings change without a rebuild.
-      await page.clock.setFixedTime(new Date('2026-12-16T12:00:00+09:00'));
-      await page.goto(base + '/');
-      check(`${label} ended: main strip removed`, await page.locator('[data-news-strip]').count() === 0);
-      await page.goto(base + '/news/');
-      check(`${label} ended: moved to 지난 소식`, await page.locator('[data-past] .ncard').count() === 1 && await page.locator('[data-empty]').isVisible());
-      await page.goto(base + '/news/2026-12-16-pre-middle1-briefing/');
-      check(`${label} ended: detail hides booking`, await page.locator('[data-ended]').isVisible() && await page.locator('[data-apply]').isHidden());
-      await page.goto(base + '/middle/');
-      check(`${label} ended: middle drops event`, await page.locator('#news .posts li').count() === 2);
       check(`${label} no script errors`, errors.length === 0, errors.join(' | '));
       await ctx.close();
     }
