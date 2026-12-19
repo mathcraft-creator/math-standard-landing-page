@@ -2,6 +2,9 @@
 const BLOG_ID = 'standrad-of-math';
 const FEED_URL = `https://rss.blog.naver.com/${BLOG_ID}.xml`;
 const BLOG_URL = `https://blog.naver.com/${BLOG_ID}`;
+// 딱풀리는수학 진접점 (초등) blog, listed on /elementary/.
+const ELEMENTARY_BLOG_ID = 'perfect-math1';
+const ELEMENTARY_BLOG_URL = `https://blog.naver.com/${ELEMENTARY_BLOG_ID}`;
 
 const decode = s => s
   .replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'")
@@ -45,12 +48,12 @@ function parseFeed(xml) {
   }).filter(p => /^https:\/\/blog\.naver\.com\//.test(p.url) && p.title);
 }
 
-async function fetchPosts() {
-  const res = await fetch(FEED_URL, { headers: { 'user-agent': 'Mozilla/5.0 (compatible; math-standard-site)' } });
+async function fetchPosts(blogId = BLOG_ID) {
+  const res = await fetch(`https://rss.blog.naver.com/${blogId}.xml`, { headers: { 'user-agent': 'Mozilla/5.0 (compatible; math-standard-site)' } });
   if (!res.ok) throw new Error('RSS ' + res.status);
   const posts = parseFeed(await res.text());
   if (!posts.length) throw new Error('RSS has no posts');
   return posts;
 }
 
-module.exports = { BLOG_ID, BLOG_URL, FEED_URL, parseFeed, fetchPosts };
+module.exports = { BLOG_ID, BLOG_URL, FEED_URL, ELEMENTARY_BLOG_ID, ELEMENTARY_BLOG_URL, parseFeed, fetchPosts };

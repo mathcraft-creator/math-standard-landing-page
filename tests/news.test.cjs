@@ -60,20 +60,50 @@ test('news: each item has a detail page with event data and booking link', () =>
   }
 });
 
-test('news: the ended 12/16 briefing left the main strip and the middle list', () => {
+test('news: main strip, elementary and middle lists show the right events', () => {
   const index = read('index.html');
   const strip = index.match(/<!-- news:start -->([\s\S]*?)<!-- news:end -->/)[1];
-  assert.equal(strip.trim(), '', 'no strip once every event has ended');
+  assert.match(strip, /href="\.\/news\/2026-12-22-elementary-winter-briefing\/"/);
+  assert.match(strip, /12월 22일\(화\) 오전 11시 · 겨울방학 초등 학부모 설명회/);
+  assert.ok(!strip.includes('2026-12-16-pre-middle1-briefing'), 'the ended 12/16 briefing left the strip');
   assert.match(index, /<nav class="gbar-nav"[^>]*>\s*<a href="\.\/elementary\/">초등<\/a><a href="\.\/middle\/">중·고등<\/a><a href="\.\/news\/">학원 소식<\/a><a href="\.\/blog\/">블로그<\/a>/);
   assert.ok(index.includes('<script src="./assets/news.js" defer></script>'));
+
   const middle = read('middle/index.html').match(/<!-- news:start -->([\s\S]*?)<!-- news:end -->/)[1];
   const hrefs = [...middle.matchAll(/<a href="([^"]+)"/g)].map(m => m[1]);
   assert.equal(hrefs.length, 3);
   assert.equal(new Set(hrefs).size, 3);
-  assert.ok(!hrefs.includes('https://blog.naver.com/standrad-of-math'), 'posts link to the article, not the blog home');
-  assert.ok(!hrefs.some(h => h.includes('/news/') || h.includes('224484824618')), 'the ended event and its promo post stay off the list');
+  assert.ok(hrefs.every(h => h.startsWith('https://blog.naver.com/standrad-of-math/')), 'middle lists 수학의 기준 posts only, no elementary event');
+  assert.ok(!hrefs.includes('https://blog.naver.com/standrad-of-math/224484824618'), 'the ended event promo stays off the list');
+
+  const elementaryPage = read('elementary/index.html');
+  const elementary = elementaryPage.match(/<!-- news:start -->([\s\S]*?)<!-- news:end -->/)[1];
+  const ehrefs = [...elementary.matchAll(/<a href="([^"]+)"/g)].map(m => m[1]);
+  assert.equal(ehrefs.length, 3);
+  assert.equal(ehrefs[0], '../news/2026-12-22-elementary-winter-briefing/');
+  assert.ok(ehrefs.slice(1).every(h => /^https:\/\/blog\.naver\.com\/perfect-math1\/\d+$/.test(h)), 'elementary lists the 딱풀리는수학 blog');
+  assert.ok(!ehrefs.includes('https://blog.naver.com/perfect-math1/224511714449'), 'the event promo post is not listed twice');
+  assert.ok(elementaryPage.includes('<a href="https://blog.naver.com/perfect-math1" target="_blank" rel="noopener">딱풀리는수학 블로그 글 모두 보기 →</a>'));
+  assert.ok(elementaryPage.includes('<script src="../assets/news.js" defer></script>'));
+
   const newsPage = read('news/index.html');
+  assert.match(newsPage, /<ul class="ngrid" data-upcoming>\s*<li class="ncard" data-ends="2026-12-22T12:00:00\+09:00"/);
   assert.match(newsPage, /<ul class="ngrid" data-past>\s*<li class="ncard" data-ends="2026-12-16T11:50:00\+09:00"/);
+});
+
+test('news: elementary event is presented as 딱풀리는수학 진접점', () => {
+  const html = read('news/2026-12-22-elementary-winter-briefing/index.html');
+  assert.match(html, /<title>겨울방학 초등 학부모 설명회 · 12월 22일\(화\) \| 딱풀리는수학 진접점<\/title>/);
+  const ld = JSON.parse(html.match(/<script type="application\/ld\+json">(.*?)<\/script>/)[1]);
+  assert.equal(ld.name, '딱풀리는수학 겨울방학 초등 학부모 설명회');
+  assert.equal(ld.organizer.name, '딱풀리는수학 진접점');
+  assert.equal(ld.location.name, '딱풀리는수학 진접점');
+  assert.ok(html.includes('<a href="https://blog.naver.com/perfect-math1" target="_blank" rel="noopener">딱풀리는수학 블로그 글 보기</a></p>'));
+  assert.ok(html.includes('<p class="dnote">※ 딱풀리는수학 진접점은 IB 인증학교 또는 공식 제휴기관이 아니며'));
+  const old = read('news/2026-12-16-pre-middle1-briefing/index.html');
+  assert.equal(JSON.parse(old.match(/<script type="application\/ld\+json">(.*?)<\/script>/)[1]).organizer.name, '수학의 기준 진접본원');
+  const { posts } = JSON.parse(read('data/elementary-blog-posts.json'));
+  assert.ok(posts.length >= 3 && posts.every(p => p.url.startsWith('https://blog.naver.com/perfect-math1/')));
 });
 
 test('news: blog page lists real posts with topic filters', () => {
@@ -89,6 +119,6 @@ test('news: blog page lists real posts with topic filters', () => {
 
 test('news: pages are deployed and listed', () => {
   for (const d of ['news', 'blog', 'api']) assert.match(read('.vercelignore'), new RegExp(`^!${d}\\r?$`, 'm'));
-  for (const u of ['/news/', '/blog/', `/news/${news[0].slug}/`]) assert.ok(read('sitemap.xml').includes(`<loc>${SITE}${u}</loc>`), u);
+  for (const u of ['/news/', '/blog/', ...news.map(i => `/news/${i.slug}/`)]) assert.ok(read('sitemap.xml').includes(`<loc>${SITE}${u}</loc>`), u);
   assert.ok(read('llms.txt').includes(`${SITE}/news/`) && read('llms.txt').includes(`${SITE}/blog/`));
 });

@@ -22,25 +22,41 @@ fs.mkdirSync(out, { recursive: true });
       const page = await ctx.newPage();
       const errors = [];
       page.on('pageerror', e => errors.push(e.message));
-      // The pages are built after the 12/16 briefing ended: no strip, the event sits in 지난 소식.
+      // Built on 12/18: the 12/16 briefing has ended, the 12/22 elementary briefing is upcoming.
       await page.clock.setFixedTime(new Date('2026-12-18T12:00:00+09:00'));
+      const EL = '2026-12-22-elementary-winter-briefing';
 
       await page.goto(base + '/');
-      check(`${label} main has no ended-event strip`, await page.locator('[data-news-strip]').count() === 0);
+      const strip = page.locator('[data-news-strip] .news-item');
+      check(`${label} main strip shows only the elementary briefing`, await strip.count() === 1 && await strip.isVisible() && (await strip.getAttribute('href')) === `./news/${EL}/`);
+      check(`${label} main strip D-day`, (await strip.locator('[data-dday]').textContent()) === 'D-4');
       check(`${label} main no overflow`, await overflow(page) <= 0);
       await page.screenshot({ path: path.join(out, `main-${label}.png`) });
+      await strip.click();
+      await page.waitForURL(new RegExp(`/news/${EL}/$`));
+      const poster = await page.locator('img.poster').evaluate(i => i.complete && i.naturalWidth);
+      check(`${label} elementary detail opens from strip, poster loads`, poster === 800);
+      check(`${label} elementary detail booking link`, await page.locator('[data-apply] a.primary').getAttribute('href') === 'https://booking.kakao.com/short/wGExDbiJ9m' && await page.locator('[data-ended]').isHidden());
+      check(`${label} elementary detail IB note`, await page.locator('.dnote').isVisible());
+      check(`${label} detail no overflow`, await overflow(page) <= 0);
+      await page.screenshot({ path: path.join(out, `detail-${label}.png`), fullPage: true });
 
       await page.goto(base + '/news/');
-      check(`${label} news: briefing in 지난 소식`, await page.locator('[data-upcoming] .ncard').count() === 0 && await page.locator('[data-past] .ncard').count() === 1 && await page.locator('[data-past-wrap]').isVisible() && await page.locator('[data-empty]').isVisible());
+      check(`${label} news: elementary upcoming, 12/16 in 지난 소식`, await page.locator('[data-upcoming] .ncard').count() === 1 && await page.locator('[data-past] .ncard').count() === 1 && await page.locator('[data-past-wrap]').isVisible() && await page.locator('[data-empty]').isHidden());
       check(`${label} news no overflow`, await overflow(page) <= 0);
       await page.screenshot({ path: path.join(out, `news-${label}.png`), fullPage: true });
       await page.locator('[data-past] .ncard a').click();
       await page.waitForURL(/\/news\/2026-12-16-pre-middle1-briefing\/$/);
-      const poster = await page.locator('img.poster').evaluate(i => i.complete && i.naturalWidth);
-      check(`${label} detail opens from 지난 소식, poster loads`, poster === 800);
-      check(`${label} ended: detail hides booking`, await page.locator('[data-ended]').isVisible() && await page.locator('[data-apply]').isHidden());
-      check(`${label} detail no overflow`, await overflow(page) <= 0);
-      await page.screenshot({ path: path.join(out, `detail-${label}.png`), fullPage: true });
+      check(`${label} ended: 12/16 detail hides booking`, await page.locator('[data-ended]').isVisible() && await page.locator('[data-apply]').isHidden());
+
+      await page.goto(base + '/elementary/');
+      const elLinks = await page.locator('#news .posts li a').evaluateAll(as => as.map(a => a.getAttribute('href')));
+      check(`${label} elementary news: briefing + 2 딱풀리는수학 posts`, elLinks.length === 3 && elLinks[0] === `../news/${EL}/` && elLinks.slice(1).every(h => h.startsWith('https://blog.naver.com/perfect-math1/')), JSON.stringify(elLinks));
+      check(`${label} elementary blog link`, await page.locator('#news .news-links a[href="https://blog.naver.com/perfect-math1"]').count() === 1);
+      check(`${label} elementary no overflow`, await overflow(page) <= 0);
+      await page.locator('#news').scrollIntoViewIfNeeded();
+      await page.waitForTimeout(600);
+      await page.locator('#news').screenshot({ path: path.join(out, `elementary-news-${label}.png`) });
 
       await page.goto(base + '/blog/');
       const all = await page.locator('.pcard:visible').count();
@@ -62,6 +78,14 @@ fs.mkdirSync(out, { recursive: true });
       await page.locator('#news').scrollIntoViewIfNeeded();
       await page.waitForTimeout(600);
       await page.locator('#news').screenshot({ path: path.join(out, `middle-news-${label}.png`) });
+      // After 12/22 noon the elementary briefing leaves the strip and the elementary list without a rebuild.
+      await page.clock.setFixedTime(new Date('2026-12-22T12:30:00+09:00'));
+      await page.goto(base + '/');
+      check(`${label} ended: main strip removed`, await page.locator('[data-news-strip]').count() === 0);
+      await page.goto(base + '/elementary/');
+      check(`${label} ended: elementary drops event`, await page.locator('#news .posts li').count() === 2);
+      await page.goto(base + `/news/${EL}/`);
+      check(`${label} ended: elementary detail hides booking`, await page.locator('[data-ended]').isVisible() && await page.locator('[data-apply]').isHidden());
       check(`${label} no script errors`, errors.length === 0, errors.join(' | '));
       await ctx.close();
     }

@@ -1,10 +1,11 @@
 // Build the 학원 소식 (/news/) and 블로그 (/blog/) pages, the upcoming-event strip on the
-// main page and the 학원소식 list on the middle page, from data/news.json and the blog feed.
+// main page and the 학원소식 lists on the elementary and middle pages, from data/news.json
+// and the two blog feeds (수학의 기준 → /blog/ and middle, 딱풀리는수학 → elementary).
 //   node scripts/build-news.cjs          build from the saved blog snapshot
-//   node scripts/build-news.cjs --sync   refresh data/blog-posts.json from the RSS feed first
+//   node scripts/build-news.cjs --sync   refresh data/blog-posts.json and data/elementary-blog-posts.json from RSS first
 const fs = require('node:fs');
 const path = require('node:path');
-const { BLOG_URL, fetchPosts } = require('../api/_rss.js');
+const { BLOG_ID, BLOG_URL, ELEMENTARY_BLOG_ID, ELEMENTARY_BLOG_URL, fetchPosts } = require('../api/_rss.js');
 
 const root = path.resolve(__dirname, '..');
 const SITE = 'https://math-standard.co.kr';
@@ -61,15 +62,18 @@ ${scripts}</body>
 }
 
 // ---------- data ----------
-async function loadPosts() {
-  const file = 'data/blog-posts.json';
+async function loadPosts(file = 'data/blog-posts.json', blogId = BLOG_ID, blogUrl = BLOG_URL) {
   if (process.argv.includes('--sync')) {
-    const posts = await fetchPosts();
-    write(file, JSON.stringify({ source: BLOG_URL, fetchedAt: new Date().toISOString(), posts }, null, 2) + '\n');
-    console.log(`synced ${posts.length} posts`);
+    const posts = await fetchPosts(blogId);
+    write(file, JSON.stringify({ source: blogUrl, fetchedAt: new Date().toISOString(), posts }, null, 2) + '\n');
+    console.log(`synced ${posts.length} posts from ${blogId}`);
   }
   return JSON.parse(read(file)).posts;
 }
+
+// Who runs an event. Older items without org are 수학의 기준 진접본원 events.
+const DEFAULT_ORG = { brand: '수학의 기준', name: '수학의 기준 진접본원', street: '해밀예당1로 40 화성프라자 5층' };
+const orgOf = i => ({ ...DEFAULT_ORG, ...(i.org || {}) });
 
 const items = JSON.parse(read('data/news.json')).items
   .slice().sort((a, b) => Date.parse(a.startsAt) - Date.parse(b.startsAt));
@@ -101,6 +105,7 @@ const postCard = p => `<li class="pcard" data-cat="${esc(p.category)}">
 
 async function main() {
   const posts = await loadPosts();
+  const elementaryPosts = await loadPosts('data/elementary-blog-posts.json', ELEMENTARY_BLOG_ID, ELEMENTARY_BLOG_URL);
 
   // /news/
   write('news/index.html', page({
@@ -131,16 +136,17 @@ ${past.map(i => newsCard(i, '../')).join('\n')}
   // /news/<slug>/
   for (const i of items) {
     const url = `${SITE}/news/${i.slug}/`;
+    const org = orgOf(i);
     const event = {
-      '@context': 'https://schema.org', '@type': 'Event', name: `수학의 기준 ${i.title}`,
+      '@context': 'https://schema.org', '@type': 'Event', name: `${org.brand} ${i.title}`,
       description: i.summary, startDate: i.startsAt, endDate: i.endsAt, image: `${SITE}/${i.image}`, url,
       eventStatus: 'https://schema.org/EventScheduled', eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
-      location: { '@type': 'Place', name: '수학의 기준 진접본원', address: { '@type': 'PostalAddress', streetAddress: '해밀예당1로 40 화성프라자 5층', addressLocality: '남양주시 진접읍', addressRegion: '경기도', addressCountry: 'KR' } },
-      organizer: { '@type': 'EducationalOrganization', name: '수학의 기준 진접본원', url: `${SITE}/` },
+      location: { '@type': 'Place', name: org.name, address: { '@type': 'PostalAddress', streetAddress: org.street, addressLocality: '남양주시 진접읍', addressRegion: '경기도', addressCountry: 'KR' } },
+      organizer: { '@type': 'EducationalOrganization', name: org.name, url: `${SITE}/${i.audience === 'elementary' ? 'elementary/' : ''}` },
     };
     write(`news/${i.slug}/index.html`, page({
       r: '../../',
-      title: `${i.title} · ${dayLabel(i.startsAt)} | 수학의 기준 진접본원`,
+      title: `${i.title} · ${dayLabel(i.startsAt)} | ${org.name}`,
       description: `${when(i)}, ${i.summary}`,
       canonical: url,
       head: `<meta property="og:image" content="${SITE}/${i.image}">\n<script type="application/ld+json">${JSON.stringify(event)}</script>\n`,
@@ -166,9 +172,9 @@ ${i.facts.map(([k, v]) => `        <div><dt>${esc(k)}</dt><dd>${k === '참석 �
     <ol>
 ${i.agenda.map(a => `      <li>${esc(a)}</li>`).join('\n')}
     </ol>
-    <p class="blogcta">설명회 준비 과정과 겨울방학 공부 팁은 블로그 글에 자세히 적었습니다. <a href="${esc(i.blogUrl)}" target="_blank" rel="noopener">블로그에서 전체 글 읽기 →</a></p>
+${i.note ? `    <p class="dnote">※ ${esc(i.note)}</p>\n` : ''}    <p class="blogcta">설명회 준비 과정과 겨울방학 공부 팁은 블로그 글에 자세히 적었습니다. <a href="${esc(i.blogUrl)}" target="_blank" rel="noopener">블로그에서 전체 글 읽기 →</a></p>
   </section>
-  <p class="back"><a href="../">← 학원 소식 목록</a> · <a href="../../blog/">블로그 글 보기</a></p>
+  <p class="back"><a href="../">← 학원 소식 목록</a> · ${i.audience === 'elementary' ? `<a href="${ELEMENTARY_BLOG_URL}" target="_blank" rel="noopener">딱풀리는수학 블로그 글 보기</a>` : '<a href="../../blog/">블로그 글 보기</a>'}</p>
 </article>`,
     }));
   }
@@ -209,9 +215,17 @@ ${upcoming.map(i => `    <a class="news-item" href="./news/${i.slug}/" data-ends
 
   // middle page 학원소식
   let middle = read('middle/index.html');
-  middle = replaceBetween(middle, 'news', `${upcoming.map(i => `      <li data-card data-ends="${i.endsAt}"><a href="../news/${i.slug}/"><span class="tag">${esc(i.kind)}</span><b>${esc(when(i))} ${esc(i.title)}</b><span class="meta"><time datetime="${i.startsAt.slice(0, 10)}">${i.startsAt.slice(0, 10)}</time><svg class="ico sm"><use href="#i-arrow"/></svg></span></a></li>`).join('\n')}
-${posts.filter(p => !items.some(i => i.blogUrl === p.url)).slice(0, 3 - Math.min(upcoming.length, 1)).map(p => `      <li data-card><a href="${esc(p.url)}" target="_blank" rel="noopener"><span class="tag">블로그</span><b>${esc(p.title)}</b><span class="meta"><time>${p.date}</time><svg class="ico sm"><use href="#i-arrow"/></svg></span></a></li>`).join('\n')}`, 'middle/index.html');
+  const forMiddle = upcoming.filter(i => i.audience !== 'elementary');
+  middle = replaceBetween(middle, 'news', `${forMiddle.map(i => `      <li data-card data-ends="${i.endsAt}"><a href="../news/${i.slug}/"><span class="tag">${esc(i.kind)}</span><b>${esc(when(i))} ${esc(i.title)}</b><span class="meta"><time datetime="${i.startsAt.slice(0, 10)}">${i.startsAt.slice(0, 10)}</time><svg class="ico sm"><use href="#i-arrow"/></svg></span></a></li>`).join('\n')}
+${posts.filter(p => !items.some(i => i.blogUrl === p.url)).slice(0, 3 - Math.min(forMiddle.length, 1)).map(p => `      <li data-card><a href="${esc(p.url)}" target="_blank" rel="noopener"><span class="tag">블로그</span><b>${esc(p.title)}</b><span class="meta"><time>${p.date}</time><svg class="ico sm"><use href="#i-arrow"/></svg></span></a></li>`).join('\n')}`, 'middle/index.html');
   write('middle/index.html', middle);
+
+  // elementary page 학원소식: elementary events, then the 딱풀리는수학 blog
+  const forElementary = upcoming.filter(i => i.audience === 'elementary');
+  let elementary = read('elementary/index.html');
+  elementary = replaceBetween(elementary, 'news', `${forElementary.map(i => `      <li data-card data-ends="${i.endsAt}"><a href="../news/${i.slug}/"><span class="tag">${esc(i.kind)}</span><b>${esc(when(i))} ${esc(i.title)}</b><span class="meta"><time datetime="${i.startsAt.slice(0, 10)}">${i.startsAt.slice(0, 10)}</time><svg class="ico sm"><use href="#i-arrow"/></svg></span></a></li>`).join('\n')}
+${elementaryPosts.filter(p => !items.some(i => i.blogUrl === p.url)).slice(0, 3 - Math.min(forElementary.length, 1)).map(p => `      <li data-card><a href="${esc(p.url)}" target="_blank" rel="noopener"><span class="tag">블로그</span><b>${esc(p.title)}</b><span class="meta"><time>${p.date}</time><svg class="ico sm"><use href="#i-arrow"/></svg></span></a></li>`).join('\n')}`, 'elementary/index.html');
+  write('elementary/index.html', elementary);
 
   console.log(JSON.stringify({ upcoming: upcoming.map(i => i.slug), past: past.length, posts: posts.length, categories: cats }));
 }
