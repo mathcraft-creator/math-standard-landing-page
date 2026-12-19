@@ -95,9 +95,10 @@ p { margin: 0; }
 html.no-js .hl, .reduce .hl { background-size: 100% 100%; }
 .stage { position: relative; aspect-ratio: 1 / 0.92; border-radius: 28px; background: radial-gradient(120% 90% at 70% 20%, #fffbe6 0%, #e6f6fd 55%, #cfeefb 100%); overflow: hidden; }
 .stage canvas { position: absolute; inset: 0; width: 100% !important; height: 100% !important; }
-.stage .tag { position: absolute; display: inline-flex; align-items: center; gap: 6px; padding: 7px 12px; border-radius: 999px; background: #fff; box-shadow: var(--shadow); font-weight: 700; font-size: 14px; color: var(--ink); white-space: nowrap; }
+.stage .tags { position: absolute; top: 7%; left: 6%; z-index: 1; display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
+.stage .tag { display: inline-flex; align-items: center; gap: 6px; padding: 7px 12px; border-radius: 999px; background: #fff; box-shadow: var(--shadow); font-weight: 700; font-size: 14px; color: var(--ink); white-space: nowrap; }
 .stage .tag b { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: var(--accent); color: var(--accent-ink); font-size: 14px; }
-.stage .t1 { top: 9%; left: 6%; } .stage .t2 { top: 44%; right: 5%; } .stage .t3 { bottom: 8%; right: 8%; }
+.stage .tag .en { color: var(--muted); font-size: 12px; font-weight: 800; letter-spacing: .04em; }
 .stage .who { position: absolute; left: 4%; bottom: 5%; width: 17%; max-width: 104px; border-radius: 14px; background: #fff; box-shadow: var(--shadow); overflow: hidden; }
 .stage .who img { width: 100%; height: auto; background: linear-gradient(#fff6cc, #cfeefb); }
 .stats { display: flex; gap: 14px; margin-top: 30px; }
@@ -109,6 +110,12 @@ html.no-js .hl, .reduce .hl { background-size: 100% 100%; }
   .hero .in { grid-template-columns: 1fr; gap: 26px; }
   .stage { aspect-ratio: 1 / 0.9; }
   .stage .who { width: 24%; }
+}
+@media (max-width: 560px) {
+  .stage .tags { top: 4%; left: 4%; gap: 5px; }
+  .stage .tag { padding: 5px 10px 5px 6px; font-size: 12.5px; gap: 5px; }
+  .stage .tag b { width: 18px; height: 18px; font-size: 12px; }
+  .stage .tag .en { font-size: 10.5px; }
 }
 
 /* 칸 공통 */
@@ -492,9 +499,11 @@ if (location.protocol === 'file:') document.querySelectorAll('.gbar a[href]').fo
       </dl>
     </div>
     <div class="stage" id="stage" aria-hidden="true">
-      <span class="tag t1"><b>1</b>홉 · 기본</span>
-      <span class="tag t2"><b>2</b>스텝 · 실력</span>
-      <span class="tag t3"><b>3</b>점프 · 심화</span>
+      <div class="tags">
+        <span class="tag t1"><b>1</b>홉 · 기본 <span class="en">HOP</span></span>
+        <span class="tag t2"><b>2</b>스텝 · 실력 <span class="en">STEP</span></span>
+        <span class="tag t3"><b>3</b>점프 · 심화 <span class="en">JUMP</span></span>
+      </div>
       <figure class="who" style="margin:0"><img src="assets/b01.png" width="1122" height="1402" alt="딱풀리는수학 진접점 선생님"></figure>
     </div>
   </div>
@@ -642,7 +651,7 @@ if (location.protocol === 'file:') document.querySelectorAll('.gbar a[href]').fo
     <dl class="info">
       <div data-card><span class="badge"><svg class="ico"><use href="#i-phone"/></svg></span><dt>전화</dt><dd><a href="tel:0315225431">031-522-5431</a></dd></div>
       <div data-card><span class="badge"><svg class="ico"><use href="#i-pin"/></svg></span><dt>주소</dt><dd>남양주시 진접읍 해밀예당1로 40 화성프라자 5층</dd></div>
-      <div data-card><span class="badge"><svg class="ico"><use href="#i-clock"/></svg></span><dt>운영 시간</dt><dd>월~토 13:00 ~ 22:00 · 일요일 휴무</dd></div>
+      <div data-card><span class="badge"><svg class="ico"><use href="#i-clock"/></svg></span><dt>운영 시간</dt><dd>월~금 14:00 ~ 18:00 · 토·일 휴무</dd></div>
     </dl>
   </div>
 </section>
