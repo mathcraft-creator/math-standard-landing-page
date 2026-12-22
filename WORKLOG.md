@@ -10,7 +10,8 @@
 - 수정 4 메뉴: `scripts/site-chrome.cjs` 공통 메뉴에 "학교별 정보"(`schools/`, 학교 페이지에서 현재 메뉴 표시)를 추가하고 전체 페이지에 다시 적용했습니다. `scripts/apply-site-chrome.cjs`가 소식 상세 페이지를 이름으로 하나만 지정하고 있어 12/22 설명회 상세에 공통 바가 갱신되지 않던 문제를, `news/` 아래 상세 페이지를 모두 찾도록 고쳤습니다.
 - 테스트: `tests/school-pilot.test.cjs` H1 기대값 복원, `tests/schools.test.cjs`에 초안 배포 제외·H1 확인 추가, `tests/browser-schools-check.cjs`는 Edge 채널(`PW_CHANNEL`로 변경 가능), 클릭 후 이동 대기, 초등 진입 제외, 공통 메뉴 현재 표시 확인으로 고쳤습니다.
 - 확인: 단위 테스트 81/83 PASS(기존 실패 2건: planner 워크북, rural 스크립트), 학교 브라우저 검수 360·390·768·1280 PASS, 공통 바 290/290 PASS, `.vercelignore` 규칙으로 초안 6곳 제외·허브·풍양중·시험 분석 배포 확인, 1280·390 스크린샷 확인.
-- 남은 작업: 커밋·배포는 사용자 요청 시. `schools-review.zip`은 루트에 추적하지 않은 채 남겨 두었습니다. 초안 학교는 공식 자료·검수 후 catalog에서 public으로 바꿉니다.
+- 후속 요청으로 커밋 `3338ba9`를 main에 push하고 Production 배포(math-standard-landing-page-5oqqziqhx, READY)했습니다. 운영: `/schools/`·풍양중·시험 분석·`assets/schools.css` 200, 초안 주소(주곡중·해밀초·오남고 등) 404로 배포 제외 확인, 공통 바 290/290·소식 44/44 PASS. 학교 브라우저 검수는 초안 페이지를 직접 여는 항목이 있어 로컬 전용입니다(운영에서는 초안이 404).
+- 남은 작업: `schools-review.zip`은 루트에 추적하지 않은 채 남겨 두었습니다. 초안 학교는 공식 자료·검수 후 catalog에서 public으로 바꿉니다.
 
 ## 학교별 정보 로컬 검증 · 2026-12-22
 
