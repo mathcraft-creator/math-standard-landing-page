@@ -9,7 +9,8 @@ const ACADEMY = [
   ['elementary', '초등', 'elementary/'],
   ['middle', '중·고등', 'middle/'],
   ['news', '학원 소식', 'news/'],
-  ['blog', '블로그', 'blog/']
+  ['blog', '블로그', 'blog/'],
+  ['school', '학교별 정보', 'schools/']
 ];
 const TOOLS = [
   ['curriculum', '고교학점제·진로 탐색', 'curriculum'],

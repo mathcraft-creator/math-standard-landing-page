@@ -19,15 +19,18 @@ const pages = [
   ['elementary/index.html', '../', 'elementary', []],
   ['middle/index.html', '../', 'middle', []],
   ['news/index.html', '../', 'news', [NEWS_BAR]],
-  ['news/2026-12-16-pre-middle1-briefing/index.html', '../../', 'news', [NEWS_BAR]],
+  // Every event page under news/ (built by scripts/build-news.cjs).
+  ...fs.readdirSync(path.join(root, 'news'), { withFileTypes: true }).filter(d => d.isDirectory() && fs.existsSync(path.join(root, 'news', d.name, 'index.html')))
+    .map(d => ['news/' + d.name + '/index.html', '../../', 'news', [NEWS_BAR]]),
   ['blog/index.html', '../', 'blog', [NEWS_BAR]],
   ['curriculum/index.html', '../', 'curriculum', [ACADEMY_LINKS]],
   ['curriculum/planner/index.html', '../../', 'planner', [PLANNER_TOP]],
   ['recommend/index.html', '../', 'recommend', [ACADEMY_LINKS]],
   ['jungsi/index.html', '../', 'jungsi', [ACADEMY_LINKS]],
   ['rural/index.html', '../', 'rural', [ACADEMY_LINKS]],
-  ['schools/pungyang-middle/index.html', '../../', 'school', [SCHOOL_HEADER]],
-  ['exams/pungyang-middle/2026-g3-s1-final/index.html', '../../../', 'school', [SCHOOL_HEADER]]
+  ...['schools','exams'].flatMap(dir => fs.readdirSync(path.join(root,dir),{recursive:true})
+    .filter(file => path.basename(file)==='index.html')
+    .map(file => [path.join(dir,file),'../'.repeat(file.split(path.sep).length),'school',[SCHOOL_HEADER]]))
 ];
 
 const between = (html, start, end, block, insert) => {

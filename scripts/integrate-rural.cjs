@@ -63,3 +63,6 @@ fs.mkdirSync(path.join(root, 'rural'), { recursive: true });
 fs.writeFileSync(path.join(root, 'rural/index.html'), html);
 const sha = crypto.createHash('sha256').update(input).digest('hex');
 console.log(JSON.stringify({ original, originalBytes: input.length, originalSha256: sha, outputBytes: Buffer.byteLength(html) }, null, 2));
+
+// Reapply the shared menu after replacing an explorer.
+require('./apply-site-chrome.cjs');

@@ -25,3 +25,11 @@ curriculum/*
 !curriculum/planner
 curriculum/planner/*
 !curriculum/planner/index.html
+# schools:drafts:start (written by scripts/build-schools.cjs)
+/schools/jugok-middle/
+/schools/jinjeop-high/
+/schools/kwangdong-high/
+/schools/onam-high/
+/schools/hwabong-elementary/
+/schools/haemil-elementary/
+# schools:drafts:end

@@ -202,3 +202,5 @@
     flex-direction: column;
   }
 }
+
+.catalog-more { margin: 0 0 18px; padding-left: 20px; line-height: 1.8; }

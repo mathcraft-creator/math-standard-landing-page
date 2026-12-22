@@ -95,3 +95,6 @@ const manifest = {
 };
 fs.writeFileSync(path.join(root, 'docs/curriculum-source-manifest.json'), JSON.stringify(manifest, null, 2) + '\n');
 console.log(JSON.stringify(manifest, null, 2));
+
+// Reapply the shared menu after replacing an explorer.
+require('./apply-site-chrome.cjs');

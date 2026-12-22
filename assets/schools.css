@@ -1,0 +1,20 @@
+body{margin:0;background:#f3f7fc;color:#13233f;font:16px/1.75 'Noto Sans KR',sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+.skip:not(:focus){position:absolute;left:-9999px}
+#guide{max-width:1024px;margin:auto;padding:24px 5% 120px}
+#guide nav,small{color:#476281;font-size:14px}
+#guide h1{font-size:clamp(28px,4vw,44px);line-height:1.35;letter-spacing:-.04em;margin:18px 0}
+#guide h2{font-size:22px;margin:28px 0 10px}
+#guide a{color:#154fa7;text-underline-offset:4px}
+#guide aside{background:#132e56;color:white;padding:16px 20px;border-radius:16px}
+#guide aside a{color:#cceaff;margin-left:12px}
+#guide input,#guide button{background:white;color:inherit;font:inherit;padding:8px 14px;border:1px solid #bbcce0;border-radius:12px;margin:4px 4px 4px 0;max-width:75%}
+#guide button,summary{cursor:pointer}
+#guide button[aria-pressed=true]{background:#174fac;color:white}
+.schools{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(265px,100%),1fr));gap:14px}
+.schools article,details{background:white;border:1px solid #d9e4f2;padding:20px;border-radius:18px}
+.schools article:has(a){border-color:#4281d7}
+.schools h3{font-size:22px;margin:6px 0}
+.schools p{margin:0;color:#455973}
+.consult{position:fixed;bottom:0;left:0;right:0;display:flex;justify-content:center;gap:8px;background:white;padding:10px 0 calc(10px + env(safe-area-inset-bottom));box-shadow:0 -3px 20px #14264912}
+.consult a{background:#174fac;color:white;text-decoration:none;padding:10px 22px;border-radius:12px}
+html{scroll-padding-bottom:90px}
